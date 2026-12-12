@@ -1,0 +1,606 @@
+@font-face {
+    font-family: "Intel One Mono";
+    src: url("fonts/intel-one-mono.woff2") format("woff2");
+    font-weight: 400 700;
+    font-display: swap;
+}
+
+:root {
+    --ink: #260e0c;
+    --accent: #d72638;
+    --paper: #d3d4d9;
+    --cream: #faf6ee;
+    --card-corner: 28px;
+    scroll-padding-top: 96px;
+    --column-gap: clamp(32px, 5.5vw, 80px);
+    --heading-size: 2rem;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    max-width: 1460px;
+    margin: 0 auto;
+    padding: 0 clamp(20px, 3.56vw, 52px);
+    background: var(--paper);
+    color: var(--ink);
+    font: 1.25rem/1.4 "Intel One Mono", monospace;
+    overflow-wrap: anywhere;
+}
+
+h1, h2, h3, p, ul, dl, dd {
+    margin: 0;
+}
+
+h1, h2, h3 {
+    font-size: var(--heading-size);
+    line-height: 1.375;
+}
+
+ul {
+    padding: 0;
+    list-style: none;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+:is(.contact-label, .menu a, .contact-details a:not(.art), .git-link):is(:hover, :focus-visible) {
+    color: var(--accent);
+    text-decoration: line-through;
+}
+
+.socials a:hover, .technical-logo:hover, .wordmark:hover {
+    opacity: 0.75;
+}
+
+.site-header {
+    --bar-height: 60px;
+    position: sticky;
+    top: 12px;
+    z-index: 1;
+    width: min(100%, 540px);
+    height: var(--bar-height);
+    margin: 20px auto 0;
+}
+
+/* Expand over the page without moving the text below the bar. */
+.nav-panel {
+    position: absolute;
+    inset: 0 0 auto;
+    border-radius: 10px;
+    background: rgb(245 246 249 / 64%);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 45%), 0 4px 16px rgb(38 14 12 / 8%);
+}
+
+.nav-brand {
+    position: absolute;
+    inset: 0 62px auto 18px;
+    height: var(--bar-height);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.contact-label {
+    font-size: 0.875rem;
+    white-space: nowrap;
+}
+
+.navigation summary {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin: 8px 8px 8px auto;
+    border-radius: 6px;
+    list-style: none;
+    cursor: pointer;
+}
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
+.navigation summary:is(:hover, :focus-visible),
+.navigation[open] summary {
+    background: var(--accent);
+    color: white;
+}
+
+.navigation path {
+    transform-origin: center;
+}
+
+.navigation[open] path:first-child {
+    transform: rotate(45deg) translateY(4px);
+}
+
+.navigation[open] path:last-child {
+    transform: rotate(-45deg) translateY(-4px);
+}
+
+.menu {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 8px;
+    border-top: 1px solid rgb(38 14 12 / 12%);
+    font-size: 0.875rem;
+    text-transform: uppercase;
+}
+
+.menu a, .menu span {
+    display: block;
+    padding: 9px 10px;
+    border-radius: 5px;
+    text-align: center;
+}
+
+.menu span {
+    opacity: 0.65;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .navigation summary {
+        transition: background-color 0.2s, color 0.2s;
+    }
+
+    .contact-label, .menu a, .contact-details a:not(.art), .git-link {
+        transition: color 0.2s;
+    }
+
+    .navigation path {
+        transition: transform 0.2s;
+    }
+
+    .navigation::details-content {
+        interpolate-size: allow-keywords;
+        height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transition: height 0.3s, opacity 0.2s, content-visibility 0.3s allow-discrete;
+    }
+
+    .navigation[open]::details-content {
+        height: auto;
+        opacity: 1;
+    }
+}
+
+.about, .technical {
+    display: grid;
+    gap: 50px var(--column-gap);
+}
+
+.about {
+    grid-template-columns: 1fr 25.6%;
+    column-gap: 4.8%;
+    align-items: center;
+    margin: 88px 0 126px;
+}
+
+.portrait {
+    width: 100%;
+    aspect-ratio: 347 / 331;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.portrait img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 70%;
+    transform: scale(1.16);
+    transform-origin: 67% 27%;
+}
+
+.about p + p, .technical p + p {
+    margin-top: 1.4em;
+}
+
+.accent, strong, s, dt {
+    color: var(--accent);
+}
+
+s {
+    font-weight: bold;
+}
+
+.technical {
+    grid-template-columns: 16.8% 1fr;
+    align-items: center;
+    margin: 0 4% 90px;
+}
+
+.projects-intro, .connect-logo {
+    margin-bottom: 36px;
+}
+
+.projects-intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    white-space: nowrap;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: 490fr 100fr 338fr 428fr;
+    grid-template-areas:
+        "pc     forecast forecast energy"
+        "routes routes   church   church";
+}
+
+.project-card {
+    --inset: clamp(16px, 1.7vw, 24px);
+    cursor: pointer;
+    border-bottom-right-radius: var(--card-corner);
+    min-width: 0;
+}
+
+.project-card summary {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: clamp(160px, 15vw, 208px);
+    padding: var(--inset);
+    gap: 24px;
+    border-radius: inherit;
+}
+
+.project-card:not([open]) summary {
+    height: 100%;
+}
+
+.project-card summary:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -6px;
+}
+
+.project-card.pc {
+    grid-area: pc;
+    background: var(--ink);
+    color: var(--cream);
+}
+
+.project-card.forecast {
+    grid-area: forecast;
+    background: var(--cream);
+}
+
+.project-card.energy {
+    grid-area: energy;
+    background: var(--accent);
+    color: var(--cream);
+}
+
+.project-card.routes {
+    grid-area: routes;
+    background: #b2bbc7;
+}
+
+.project-card.church {
+    grid-area: church;
+    background: #f1b7b5;
+}
+
+.project-meta, .project-name {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.project-meta, .project-info {
+    font-size: clamp(0.875rem, 1.25vw, 1rem);
+    line-height: 1.5;
+}
+
+.project-name {
+    align-items: flex-end;
+    gap: 0.75em;
+    font-size: clamp(1.375rem, 2.1vw, 1.875rem);
+    font-weight: bold;
+    line-height: 1.375;
+}
+
+.project-name::after {
+    content: "+";
+    font-size: 1.13em;
+    font-weight: 400;
+}
+
+.project-card[open] .project-name::after {
+    content: "−";
+}
+
+.project-info {
+    padding: 0 var(--inset) var(--inset);
+}
+
+.project-info p + p {
+    margin-top: 1em;
+    font-weight: bold;
+}
+
+.git-link {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 22px 10px 16px;
+    border: 1px solid;
+    border-bottom-right-radius: var(--card-corner);
+    font-weight: bold;
+}
+
+.cursor-label {
+    position: fixed;
+    z-index: 2;
+    pointer-events: none;
+    background: rgb(250 246 238 / 95%);
+    backdrop-filter: blur(12px);
+    border-radius: 24px;
+    box-shadow: 0 3px 14px rgb(38 14 12 / 14%);
+    font-size: 1rem;
+    padding: 9px 16px;
+    width: max-content;
+    max-width: calc(100vw - 32px);
+}
+
+footer {
+    padding: 50px 0 65px;
+}
+
+.contact-card {
+    background: var(--cream);
+    border-bottom-right-radius: var(--card-corner);
+    padding: clamp(18px, 2.2vw, 32px);
+}
+
+.contact-heading {
+    font-size: clamp(1.375rem, 2.1vw, 1.875rem);
+    font-weight: bold;
+    padding-bottom: 28px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid #260e0c3d;
+}
+
+dt {
+    font-size: 1rem;
+    line-height: 1.375;
+}
+
+.contact-details {
+    display: grid;
+    grid-template-columns: 49% 32.5% 18.5%;
+}
+
+.contact-details div {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 82px;
+}
+
+dd {
+    font-size: clamp(1rem, 2.06vw, 1.875rem);
+    font-weight: bold;
+    line-height: 1.3;
+}
+
+.socials {
+    display: flex;
+    align-items: center;
+    gap: clamp(16px, 9vw - 91px, 40px);
+    min-height: 50px;
+}
+
+/* Crop the transparent margins of the original 2000 × 2000 SVG artboards. */
+.art {
+    display: block;
+    overflow: hidden;
+    max-width: 100%;
+}
+
+.art img {
+    display: block;
+    width: calc(100% * 2000 / var(--crop-width));
+    transform: translate(var(--crop-x), var(--crop-y));
+}
+
+.wordmark {
+    width: 164px;
+    aspect-ratio: 1424 / 268;
+    --crop-width: 1424;
+    --crop-x: -13.8%;
+    --crop-y: -41.75%;
+}
+
+.technical-logo {
+    width: 190px;
+    margin-bottom: 36px;
+    justify-self: center;
+    aspect-ratio: 710 / 702;
+    --crop-width: 710;
+    --crop-x: -32.25%;
+    --crop-y: -32.45%;
+}
+
+.projects-logo {
+    width: 310px;
+    aspect-ratio: 1480 / 236;
+    --crop-width: 1480;
+    --crop-x: -13.25%;
+    --crop-y: -43.7%;
+}
+
+.connect-logo {
+    width: 272.26px;
+    aspect-ratio: 272.26 / 48.825;
+    --crop-width: 1316;
+    --crop-x: -17.3%;
+    --crop-y: -43.7%;
+}
+
+.linkedin {
+    width: 56.43px;
+    aspect-ratio: 824 / 702;
+    --crop-width: 824;
+    --crop-x: -29.4%;
+    --crop-y: -32.45%;
+}
+
+.github {
+    width: 50px;
+    aspect-ratio: 720 / 704;
+    --crop-width: 720;
+    --crop-x: -32%;
+    --crop-y: -32.4%;
+}
+
+.facebook {
+    width: 50px;
+    aspect-ratio: 1;
+    --crop-width: 706;
+    --crop-x: -32.35%;
+    --crop-y: -32.35%;
+}
+
+@media (max-width: 1150px) {
+    :root {
+        --heading-size: 1.5rem;
+    }
+
+    .technical {
+        margin-inline: 0;
+    }
+
+    .contact-details {
+        grid-template-columns: 46% 30% 24%;
+    }
+}
+
+@media (max-width: 900px) {
+    body {
+        font-size: 1rem;
+    }
+
+    .about, .technical {
+        margin-block: 60px;
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas:
+            "pc     forecast"
+            "energy routes"
+            "church church";
+    }
+
+    footer {
+        padding-block: 40px;
+    }
+
+    .contact-heading {
+        padding-bottom: 20px;
+        margin-bottom: 20px;
+    }
+
+    .contact-details {
+        grid-template-columns: 1fr auto;
+        gap: 24px;
+    }
+
+    .contact-details div {
+        min-height: auto;
+        gap: 6px;
+    }
+
+    .contact-details div:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .socials {
+        gap: 28px;
+    }
+
+    dd {
+        font-size: 1.25rem;
+    }
+}
+
+@media (max-width: 680px) {
+    .about, .technical {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .portrait {
+        max-width: 347px;
+        justify-self: center;
+    }
+
+    .technical-logo {
+        width: 110px;
+        margin-bottom: 0;
+    }
+
+    .projects-logo {
+        width: min(55%, 230px);
+    }
+
+    .connect-logo {
+        width: min(48.3%, 202px);
+    }
+
+    .projects-intro, .connect-logo {
+        margin-bottom: 24px;
+    }
+
+    .projects-intro {
+        font-size: 0.875rem;
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr;
+        grid-template-areas: "pc" "forecast" "energy" "routes" "church";
+    }
+
+    .project-card summary {
+        min-height: 132px;
+    }
+
+    .contact-details {
+        grid-template-columns: 1fr;
+    }
+
+    dd {
+        font-size: clamp(0.94rem, 4.2vw, 1.25rem);
+    }
+}
+
+@media (max-width: 420px) {
+    .menu a, .menu span {
+        padding-inline: 4px;
+        font-size: 0.8rem;
+    }
+
+    .about {
+        margin-top: 112px;
+    }
+}
+
+@media (max-width: 360px) {
+    body {
+        padding-inline: 12px;
+    }
+}

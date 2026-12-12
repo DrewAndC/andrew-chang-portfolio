@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="format-detection" content="telephone=no, email=no, address=no">
+    <title>Andrew Chang | Engineering Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body id="top">
+    <header class="site-header">
+        <nav class="nav-panel" aria-label="Main navigation">
+            <div class="nav-brand">
+                <a class="art wordmark" href="#top" aria-label="Andrew Chang, back to top" data-hover="JUMP JUMP JUMP">
+                    <img src="DREW%20(Logo)%20svg/1.svg" alt="Andrew Chang">
+                </a>
+                <a class="contact-label" href="#contact" data-hover="jump to CONNECT!">Contact Me</a>
+            </div>
+            <details class="navigation">
+                <summary aria-label="Navigation menu">
+                    <svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                        <path d="M2 8H22"/>
+                        <path d="M2 16H22"/>
+                    </svg>
+                </summary>
+                <ul class="menu">
+                    <li><a href="#about" data-hover="more about me!!!">About Me</a></li>
+                    <li><a href="#projects" data-hover="projects!">Projects</a></li>
+                    <li><span>Experience</span></li>
+                </ul>
+            </details>
+        </nav>
+    </header>
+
+    <main>
+        <section class="about" id="about">
+            <div>
+                <h1>Kia ora e hoa!</h1>
+                <p>
+                    A tiny bit about <strong>me</strong>, <span class="accent">because_i_am_more_than_just_this = True</span>
+                    I’m currently a student studying Computer Systems Engineering at the University of Auckland.
+                    Point 1: I enjoy my research about <strong>AI</strong> and how <strong>automation</strong> is a meaningful
+                    investment in many sectors. Point 2: I am super invested in experiencing how
+                    <strong>intentional UX design</strong> creates happy humans!
+                </p>
+                <p>
+                    Outside of just being a student <s>slaving away</s> working hard completing assignments and group
+                    projects, I enjoy sports and recreation. I competed at a <strong>semi pro</strong> level in
+                    THE FASTEST RACKET SPORT IN THE WORLD (badminton), representing <strong>Waikato</strong>,
+                    traveling across <strong>Aotearoa</strong>, and competing in various tournaments. Now my activity of
+                    choice is <strong>football</strong>! I also enjoy digital design, art, and connecting with <strong>you</strong>!
+                </p>
+            </div>
+            <div class="portrait">
+                <img src="photo_me.jpeg" alt="Andrew Chang seated at a restaurant">
+            </div>
+        </section>
+
+        <section class="technical">
+            <a class="art technical-logo" href="https://openai.com/" target="_blank" rel="noopener">
+                <img src="DREW%20(Logo)%20svg/5.svg" alt="OpenAI">
+            </a>
+            <div>
+                <h2>A little more technical… just a little</h2>
+                <p>
+                    My engineering studies have given me experience in programming, software testing, data analysis,
+                    research and circuit design. I have worked with tools ranging from Python and Java to embedded C,
+                    circuit simulation software and PCB design tools all the way to AI and full stack development.
+                </p>
+                <p>
+                    Alongside my technical work, I bring experience in customer service, staff training,
+                    community teaching and volunteer coordination. These roles have strengthened my communication,
+                    organisation and ability to support others.
+                </p>
+                <p>
+                    I am interested in learning unfamiliar tools and topics, with experience using AI assisted development
+                    tools and familiarity with LLM agents, tool calling and Model Context Protocol. I am very keen on
+                    understanding and implementing automation in real world projects where beneficial to the team that
+                    I am apart of.
+                </p>
+            </div>
+        </section>
+
+        <section class="projects" id="projects">
+            <div class="projects-intro">
+                <h2 class="art projects-logo">
+                    <a href="#projects"><img src="DREW%20(Logo)%20svg/4.svg" alt="Projects"></a>
+                </h2>
+                <p>2025 — 2026</p>
+            </div>
+
+            <div class="project-grid">
+                <details class="project-card pc" name="projects">
+                    <summary>
+                        <span class="project-meta">Android app <span>2026</span></span>
+                        <span class="project-name">Piece By PC</span>
+                    </summary>
+                    <div class="project-info">
+                        <p>I built an Android app for comparing PC parts side by side. You can filter components, save a wish list and check whether the parts work together.</p>
+                        <p>Java · Kotlin · XML · Firebase</p>
+                        <a class="git-link" href="https://github.com/DrewAndC/Android-PC-Part-Browsing-App" target="_blank" rel="noopener" aria-label="Explore Git for Piece By PC">Explore Git ↗</a>
+                    </div>
+                </details>
+                <details class="project-card forecast" name="projects">
+                    <summary>
+                        <span class="project-meta">Desktop app <span>2026</span></span>
+                        <span class="project-name">Financial Forecasting</span>
+                    </summary>
+                    <div class="project-info">
+                        <p>I built a desktop app that imports financial data from CSV files. It plots changes over time and uses historical figures to forecast trends.</p>
+                        <p>Python · PyQt6 · Matplotlib</p>
+                        <a class="git-link" href="https://github.com/DrewAndC/Data-management-desktop-app" target="_blank" rel="noopener" aria-label="Explore Git for Financial Forecasting">Explore Git ↗</a>
+                    </div>
+                </details>
+                <details class="project-card energy" name="projects">
+                    <summary>
+                        <span class="project-meta">Embedded systems <span>2026</span></span>
+                        <span class="project-name">Energy Monitor</span>
+                    </summary>
+                    <div class="project-info">
+                        <p>I designed a two-layer circuit board and wrote firmware for an ATmega328P monitor that measures and displays voltage, current, average power and energy.</p>
+                        <p>Embedded C · LTspice · Proteus · Altium Designer</p>
+                    </div>
+                </details>
+                <details class="project-card routes" name="projects">
+                    <summary>
+                        <span class="project-meta">Route planning <span>2025</span></span>
+                        <span class="project-name">Country Continent Calculator</span>
+                    </summary>
+                    <div class="project-info">
+                        <p>I implemented and tested route-finding algorithms for a desktop app that calculates the shortest distance between countries and finds fuel-efficient routes.</p>
+                        <p>Java · Maven</p>
+                        <a class="git-link" href="https://github.com/DrewAndC/Country-continent-calculator" target="_blank" rel="noopener" aria-label="Explore Git for Country Continent Calculator">Explore Git ↗</a>
+                    </div>
+                </details>
+                <details class="project-card church" name="projects">
+                    <summary>
+                        <span class="project-meta">Web design <span>In progress</span></span>
+                        <span class="project-name">Hamilton Mandarin Church</span>
+                    </summary>
+                    <div class="project-info">
+                        <p>I’m redesigning the church website to help visitors and members find their way around. I grouped ministries, events, visitor information and resources into four navigation categories and refined the sitemap with feedback from the church.</p>
+                        <p>UX research · Information architecture · Umbraco</p>
+                    </div>
+                </details>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact">
+        <h2 class="art connect-logo">
+            <img src="DREW%20(Logo)%20svg%20updated/connect_icon.svg" alt="Connect">
+        </h2>
+        <div class="contact-card">
+            <p class="contact-heading">connect with me!</p>
+            <dl class="contact-details">
+                <div>
+                    <dt>Email</dt>
+                    <dd><a href="mailto:lijiaandrewchang@gmail.com" data-hover="email me!">lijiaandrewchang@gmail.com</a></dd>
+                </div>
+                <div>
+                    <dt>Phone</dt>
+                    <dd><a href="tel:+64284159341" data-hover="give me a ring!">+64 28 415 9341</a></dd>
+                </div>
+                <div>
+                    <dt>Social profiles</dt>
+                    <dd class="socials">
+                        <a class="art linkedin" href="https://www.linkedin.com/in/andrew-chang-514061355/" target="_blank" rel="noopener"><img src="DREW%20(Logo)%20svg%20updated/linkedin_icon.svg" alt="LinkedIn"></a>
+                        <a class="art github" href="https://github.com/DrewAndC" target="_blank" rel="noopener"><img src="DREW%20(Logo)%20svg%20updated/github_icon.svg" alt="GitHub"></a>
+                        <a class="art facebook" href="https://www.facebook.com/Andrrww/" target="_blank" rel="noopener"><img src="DREW%20(Logo)%20svg%20updated/facebook_icon.svg" alt="Facebook"></a>
+                    </dd>
+                </div>
+            </dl>
+        </div>
+    </footer>
+    <span class="cursor-label" aria-hidden="true" hidden></span>
+</body>
+</html>
