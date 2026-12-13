@@ -12,6 +12,7 @@
     --cream: #faf6ee;
     --card-corner: 28px;
     scroll-padding-top: 96px;
+    --section-gap: 50px;
     --column-gap: clamp(32px, 5.5vw, 80px);
     --heading-size: 2rem;
 }
@@ -61,11 +62,11 @@ a {
 .site-header {
     --bar-height: 60px;
     position: sticky;
-    top: 12px;
+    top: 10px;
     z-index: 1;
     width: min(100%, 540px);
     height: var(--bar-height);
-    margin: 20px auto 0;
+    margin: 10px auto 0;
 }
 
 /* Expand over the page without moving the text below the bar. */
@@ -172,6 +173,10 @@ summary::-webkit-details-marker {
     }
 }
 
+main > section + section, footer {
+    margin-top: var(--section-gap);
+}
+
 .about, .technical {
     display: grid;
     gap: 50px var(--column-gap);
@@ -181,7 +186,7 @@ summary::-webkit-details-marker {
     grid-template-columns: 1fr 25.6%;
     column-gap: 4.8%;
     align-items: center;
-    margin: 88px 0 126px;
+    margin-top: 44px;
 }
 
 .portrait {
@@ -216,7 +221,7 @@ s {
 .technical {
     grid-template-columns: 16.8% 1fr;
     align-items: center;
-    margin: 0 4% 90px;
+    margin-inline: 4%;
 }
 
 .section-intro, .connect-logo {
@@ -384,10 +389,6 @@ s {
     max-width: calc(100vw - 32px);
 }
 
-.toolbox {
-    margin-top: 50px;
-}
-
 .tool-list {
     --icon-size: 66px;
     display: grid;
@@ -475,7 +476,7 @@ s {
 }
 
 footer {
-    padding: 50px 0 65px;
+    padding-bottom: 65px;
 }
 
 .contact-card {
@@ -627,12 +628,16 @@ dd {
 }
 
 @media (max-width: 900px) {
+    :root {
+        --section-gap: 40px;
+    }
+
     body {
         font-size: 1rem;
     }
 
-    .about, .technical {
-        margin-block: 60px;
+    .about {
+        margin-top: 30px;
     }
 
     .project-grid {
@@ -643,12 +648,8 @@ dd {
             "church church";
     }
 
-    .toolbox {
-        margin-top: 40px;
-    }
-
     footer {
-        padding-block: 40px;
+        padding-bottom: 40px;
     }
 
     .contact-heading {
@@ -749,7 +750,7 @@ dd {
     }
 
     .about {
-        margin-top: 112px;
+        margin-top: 56px;
     }
 }
 
