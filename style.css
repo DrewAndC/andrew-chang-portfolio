@@ -49,12 +49,12 @@ a {
     text-decoration: none;
 }
 
-:is(.contact-label, .menu a, .contact-details a:not(.art), .git-link):is(:hover, :focus-visible) {
+:is(.contact-label, .menu a, .contact-details a:not(.art), .project-info a):is(:hover, :focus-visible) {
     color: var(--accent);
     text-decoration: line-through;
 }
 
-.socials a:hover, .technical-logo:hover, .wordmark:hover {
+.socials a:hover, .wordmark:hover {
     opacity: 0.75;
 }
 
@@ -117,14 +117,20 @@ summary::-webkit-details-marker {
 
 .navigation path {
     transform-origin: center;
+    transform: translateY(-4px) rotate(0deg);
+    transition: transform 350ms ease-in-out;
+}
+
+.navigation path:last-child {
+    transform: translateY(4px) rotate(0deg);
 }
 
 .navigation[open] path:first-child {
-    transform: rotate(45deg) translateY(4px);
+    transform: translateY(0) rotate(45deg);
 }
 
 .navigation[open] path:last-child {
-    transform: rotate(-45deg) translateY(-4px);
+    transform: translateY(0) rotate(-45deg);
 }
 
 .menu {
@@ -136,15 +142,11 @@ summary::-webkit-details-marker {
     text-transform: uppercase;
 }
 
-.menu a, .menu span {
+.menu a {
     display: block;
     padding: 9px 10px;
     border-radius: 5px;
     text-align: center;
-}
-
-.menu span {
-    opacity: 0.65;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -152,12 +154,8 @@ summary::-webkit-details-marker {
         transition: background-color 0.2s, color 0.2s;
     }
 
-    .contact-label, .menu a, .contact-details a:not(.art), .git-link {
+    .contact-label, .menu a, .contact-details a:not(.art), .project-info a {
         transition: color 0.2s;
-    }
-
-    .navigation path {
-        transition: transform 0.2s;
     }
 
     .navigation::details-content {
@@ -221,11 +219,11 @@ s {
     margin: 0 4% 90px;
 }
 
-.projects-intro, .connect-logo {
+.section-intro, .connect-logo {
     margin-bottom: 36px;
 }
 
-.projects-intro {
+.section-intro {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -295,6 +293,20 @@ s {
     background: #f1b7b5;
 }
 
+.youth-title {
+    display: flex;
+    align-items: center;
+    gap: 0.65em;
+}
+
+.youth-title img {
+    width: clamp(68px, 7.6vw, 110px);
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+    object-position: center 44%;
+    mix-blend-mode: multiply;
+}
+
 .project-meta, .project-name {
     display: flex;
     justify-content: space-between;
@@ -307,21 +319,32 @@ s {
 }
 
 .project-name {
+    position: relative;
     align-items: flex-end;
-    gap: 0.75em;
+    padding-right: 1.43em;
     font-size: clamp(1.375rem, 2.1vw, 1.875rem);
     font-weight: bold;
     line-height: 1.375;
 }
 
+.project-name::before,
 .project-name::after {
-    content: "+";
-    font-size: 1.13em;
-    font-weight: 400;
+    content: "";
+    position: absolute;
+    right: 0.06em;
+    bottom: 0.65em;
+    width: 0.56em;
+    height: 0.085em;
+    background: currentColor;
+}
+
+.project-name::after {
+    transform: rotate(90deg);
+    transition: transform 350ms ease-in-out;
 }
 
 .project-card[open] .project-name::after {
-    content: "−";
+    transform: rotate(0deg);
 }
 
 .project-info {
@@ -331,6 +354,11 @@ s {
 .project-info p + p {
     margin-top: 1em;
     font-weight: bold;
+}
+
+.project-info p a {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
 }
 
 .git-link {
@@ -354,6 +382,96 @@ s {
     padding: 9px 16px;
     width: max-content;
     max-width: calc(100vw - 32px);
+}
+
+.toolbox {
+    margin-top: 50px;
+}
+
+.tool-list {
+    --icon-size: 66px;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    background: var(--cream);
+    border-bottom-right-radius: var(--card-corner);
+    font-weight: bold;
+    font-size: clamp(1rem, 1.37vw, 1.25rem);
+}
+
+.tool-list li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    padding: 41px 6px 12px;
+    min-height: 198px;
+    text-align: center;
+}
+
+.tool-list img {
+    width: var(--icon-size);
+    height: var(--icon-size);
+    object-fit: contain;
+    filter: url(#tool-ink);
+}
+
+.agent-icons {
+    display: flex;
+    gap: 8px;
+}
+
+.agent-icons img {
+    width: calc(var(--icon-size) * 0.8);
+}
+
+/* Keep the Adobe initials legible against their dark backgrounds. */
+.tool-list .adobe {
+    filter: brightness(1.65) url(#tool-ink);
+}
+
+.tool-list li:hover {
+    color: var(--accent);
+}
+
+.tool-list li:hover img {
+    filter: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .tool-list li {
+        transition: color 0.2s;
+    }
+
+    .tool-list img {
+        transition: transform 0.25s ease-out;
+    }
+
+    .tool-list li:hover img {
+        transform: translateY(-5px) scale(1.06);
+    }
+}
+
+.tool-list small {
+    display: block;
+    font-size: 0.8em;
+    font-weight: normal;
+    text-wrap: balance;
+}
+
+.tool-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 22%;
+    height: 56%;
+    border-left: 1px solid rgb(38 14 12 / 18%);
+}
+
+@media (min-width: 681px) {
+    .tool-list li:nth-child(5n + 1)::before {
+        content: none;
+    }
 }
 
 footer {
@@ -443,6 +561,14 @@ dd {
     --crop-y: -43.7%;
 }
 
+.toolbox-logo {
+    width: 290px;
+    aspect-ratio: 1384 / 238;
+    --crop-width: 1384;
+    --crop-x: -15.15%;
+    --crop-y: -43.65%;
+}
+
 .connect-logo {
     width: 272.26px;
     aspect-ratio: 272.26 / 48.825;
@@ -484,6 +610,17 @@ dd {
         margin-inline: 0;
     }
 
+    .tool-list {
+        --icon-size: 56px;
+        font-size: 1rem;
+    }
+
+    .tool-list li {
+        min-height: 154px;
+        padding-top: 28px;
+        gap: 14px;
+    }
+
     .contact-details {
         grid-template-columns: 46% 30% 24%;
     }
@@ -504,6 +641,10 @@ dd {
             "pc     forecast"
             "energy routes"
             "church church";
+    }
+
+    .toolbox {
+        margin-top: 40px;
     }
 
     footer {
@@ -562,12 +703,25 @@ dd {
         width: min(48.3%, 202px);
     }
 
-    .projects-intro, .connect-logo {
+    .section-intro, .connect-logo {
         margin-bottom: 24px;
     }
 
-    .projects-intro {
+    .section-intro {
         font-size: 0.875rem;
+    }
+
+    .toolbox-logo {
+        width: min(52%, 215px);
+    }
+
+    .tool-list {
+        grid-template-columns: repeat(2, 1fr);
+        font-size: 0.875rem;
+    }
+
+    .tool-list li:nth-child(odd)::before {
+        content: none;
     }
 
     .project-grid {
@@ -589,7 +743,7 @@ dd {
 }
 
 @media (max-width: 420px) {
-    .menu a, .menu span {
+    .menu a {
         padding-inline: 4px;
         font-size: 0.8rem;
     }

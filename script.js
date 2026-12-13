@@ -31,6 +31,8 @@ function hoverText(target) {
     if (target.closest(".project-card, .navigation summary")) {
         return target.closest("details").open ? "compress −" : "expand +";
     }
+
+    return target.closest(".tool-list li")?.dataset.hover;
 }
 
 let pointer;

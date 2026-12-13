@@ -20,14 +20,14 @@
             <details class="navigation">
                 <summary aria-label="Navigation menu">
                     <svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-                        <path d="M2 8H22"/>
-                        <path d="M2 16H22"/>
+                        <path d="M2 12H22"/>
+                        <path d="M2 12H22"/>
                     </svg>
                 </summary>
                 <ul class="menu">
                     <li><a href="#about" data-hover="more about me!!!">About Me</a></li>
                     <li><a href="#projects" data-hover="projects!">Projects</a></li>
-                    <li><span>Experience</span></li>
+                    <li><a href="#toolbox" data-hover="OOOOOOH">Experience</a></li>
                 </ul>
             </details>
         </nav>
@@ -58,9 +58,9 @@
         </section>
 
         <section class="technical">
-            <a class="art technical-logo" href="https://openai.com/" target="_blank" rel="noopener">
+            <div class="art technical-logo">
                 <img src="DREW%20(Logo)%20svg/5.svg" alt="OpenAI">
-            </a>
+            </div>
             <div>
                 <h2>A little more technical… just a little</h2>
                 <p>
@@ -83,7 +83,7 @@
         </section>
 
         <section class="projects" id="projects">
-            <div class="projects-intro">
+            <div class="section-intro">
                 <h2 class="art projects-logo">
                     <a href="#projects"><img src="DREW%20(Logo)%20svg/4.svg" alt="Projects"></a>
                 </h2>
@@ -94,12 +94,12 @@
                 <details class="project-card pc" name="projects">
                     <summary>
                         <span class="project-meta">Android app <span>2026</span></span>
-                        <span class="project-name">Piece By PC</span>
+                        <span class="project-name">PieceByPc</span>
                     </summary>
                     <div class="project-info">
                         <p>I built an Android app for comparing PC parts side by side. You can filter components, save a wish list and check whether the parts work together.</p>
                         <p>Java · Kotlin · XML · Firebase</p>
-                        <a class="git-link" href="https://github.com/DrewAndC/Android-PC-Part-Browsing-App" target="_blank" rel="noopener" aria-label="Explore Git for Piece By PC">Explore Git ↗</a>
+                        <a class="git-link" href="https://github.com/DrewAndC/Android-PC-Part-Browsing-App" target="_blank" rel="noopener" aria-label="Explore Git for PieceByPc">Explore Git ↗</a>
                     </div>
                 </details>
                 <details class="project-card forecast" name="projects">
@@ -137,14 +137,61 @@
                 <details class="project-card church" name="projects">
                     <summary>
                         <span class="project-meta">Web design <span>In progress</span></span>
-                        <span class="project-name">Hamilton Mandarin Church</span>
+                        <span class="project-name">
+                            <span class="youth-title">
+                                <img src="hmc%20youth%20icons/Transparent.svg" alt="">
+                                HMC Youth Website
+                            </span>
+                        </span>
                     </summary>
                     <div class="project-info">
-                        <p>I’m redesigning the church website to help visitors and members find their way around. I grouped ministries, events, visitor information and resources into four navigation categories and refined the sitemap with feedback from the church.</p>
-                        <p>UX research · Information architecture · Umbraco</p>
+                        <p>
+                            I’m designing and developing a website for
+                            <a href="https://www.instagram.com/hmcyouthnz/" target="_blank" rel="noopener" data-hover="visit HMC Youth on Instagram!" aria-label="HMC Youth NZ on Instagram">HMC Youth NZ</a>.
+                            I’m talking with youth members and leaders to understand their brand and shape a playful user experience.
+                        </p>
+                        <p>UI/UX design · User research · Umbraco</p>
                     </div>
                 </details>
             </div>
+        </section>
+        <section class="toolbox" id="toolbox" aria-labelledby="toolbox-heading">
+            <div class="section-intro">
+                <h2 class="art toolbox-logo" id="toolbox-heading">
+                    <img src="DREW%20(Logo)%20svg%20updated/toolbox_icon.svg" alt="Toolbox">
+                </h2>
+                <p>my favourite tools</p>
+            </div>
+
+            <!-- Map the logos' light and dark tones to the portfolio palette. -->
+            <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+                <filter id="tool-ink" color-interpolation-filters="sRGB">
+                    <feColorMatrix type="saturate" values="0"/>
+                    <feComponentTransfer>
+                        <feFuncR type="table" tableValues=".149 .149 .32 .72 .98"/>
+                        <feFuncG type="table" tableValues=".055 .055 .19 .60 .965"/>
+                        <feFuncB type="table" tableValues=".047 .047 .16 .54 .933"/>
+                    </feComponentTransfer>
+                </filter>
+            </svg>
+            <ul class="tool-list">
+                <li data-hover="automation &amp; data"><img src="icons/toolbox/brand/python.svg" alt="">Python</li>
+                <li data-hover="my code editor"><img src="icons/toolbox/brand/vs-code.svg" alt="">VS Code</li>
+                <li data-hover="version control"><img src="icons/toolbox/brand/github.svg" alt="">GitHub</li>
+                <li data-hover="Android apps"><img src="icons/toolbox/brand/android-studio.svg" alt="">Android Studio</li>
+                <li data-hover="embedded C"><img src="icons/toolbox/brand/microchip-studio.svg" alt="">Microchip Studio</li>
+                <li data-hover="UI &amp; UX design"><img src="icons/toolbox/brand/figma.svg" alt="">Figma</li>
+                <li data-hover="vector graphics"><img class="adobe" src="icons/toolbox/brand/illustrator.svg" alt="">Adobe Illustrator</li>
+                <li data-hover="photo editing"><img class="adobe" src="icons/toolbox/brand/photoshop.svg" alt="">Adobe Photoshop</li>
+                <li data-hover="coding with AI">
+                    <span class="agent-icons">
+                        <img src="icons/toolbox/brand/claude.svg" alt="">
+                        <img src="icons/toolbox/brand/codex.svg" alt="">
+                    </span>
+                    <span>Agentic Programming <small>Claude &amp; ChatGPT Codex</small></span>
+                </li>
+                <li data-hover="front end + back end"><img src="icons/toolbox/full-stack.svg" alt="">Full Stack Development</li>
+            </ul>
         </section>
     </main>
 
