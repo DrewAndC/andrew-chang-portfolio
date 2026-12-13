@@ -90,7 +90,9 @@ a {
 }
 
 .contact-label {
+    color: var(--accent);
     font-size: 0.875rem;
+    font-weight: bold;
     white-space: nowrap;
 }
 
@@ -201,6 +203,14 @@ main > section + section, footer {
     transform-origin: 67% 27%;
 }
 
+.portrait.image-fallback {
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    background: var(--cream);
+    text-align: center;
+}
+
 .about p + p {
     margin-top: 1.4em;
 }
@@ -213,15 +223,12 @@ s {
     font-weight: bold;
 }
 
-.section-intro, .connect-logo {
-    margin-bottom: 36px;
-}
-
 .section-intro {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 20px;
+    margin-bottom: 36px;
     white-space: nowrap;
 }
 
@@ -389,7 +396,9 @@ s {
     --icon-size: 66px;
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    background: var(--cream);
+    background: var(--accent);
+    color: var(--cream);
+    overflow: hidden;
     border-bottom-right-radius: var(--card-corner);
     font-weight: bold;
     font-size: clamp(1rem, 1.37vw, 1.25rem);
@@ -413,6 +422,15 @@ s {
     filter: url(#tool-ink);
 }
 
+.tool-list li:not(:has(img)) {
+    justify-content: center;
+    padding-block: 12px;
+}
+
+.agent-icons:not(:has(img)) {
+    display: none;
+}
+
 .agent-icons {
     display: flex;
     gap: 8px;
@@ -422,12 +440,13 @@ s {
     width: calc(var(--icon-size) * 0.8);
 }
 
-/* Keep the Adobe initials legible against their dark backgrounds. */
+/* Preserve contrast between the Adobe initials and their backgrounds. */
 .tool-list .adobe {
     filter: brightness(1.65) url(#tool-ink);
 }
 
 .tool-list li:hover {
+    background: var(--cream);
     color: var(--accent);
 }
 
@@ -437,7 +456,7 @@ s {
 
 @media (prefers-reduced-motion: no-preference) {
     .tool-list li {
-        transition: color 0.2s;
+        transition: color 0.2s, background-color 0.2s;
     }
 
     .tool-list img {
@@ -462,7 +481,7 @@ s {
     left: 0;
     top: 22%;
     height: 56%;
-    border-left: 1px solid rgb(38 14 12 / 18%);
+    border-left: 1px solid rgb(250 246 238 / 35%);
 }
 
 @media (min-width: 681px) {
@@ -483,10 +502,6 @@ footer {
     text-wrap: pretty;
 }
 
-.site-credits p + p {
-    margin-top: 0.75em;
-}
-
 .site-credits a {
     font-weight: bold;
 }
@@ -495,14 +510,6 @@ footer {
     background: var(--cream);
     border-bottom-right-radius: var(--card-corner);
     padding: clamp(18px, 2.2vw, 32px);
-}
-
-.contact-heading {
-    font-size: clamp(1.375rem, 2.1vw, 1.875rem);
-    font-weight: bold;
-    padding-bottom: 28px;
-    margin-bottom: 28px;
-    border-bottom: 1px solid #260e0c3d;
 }
 
 dt {
@@ -546,6 +553,24 @@ dd {
     display: block;
     width: calc(100% * 2000 / var(--crop-width));
     transform: translate(var(--crop-x), var(--crop-y));
+}
+
+/* Let replacement text use its natural size outside the SVG crop. */
+.art.image-fallback {
+    width: auto;
+    aspect-ratio: auto;
+    overflow: visible;
+}
+
+.wordmark.image-fallback {
+    font-size: 0.875rem;
+    font-weight: bold;
+}
+
+.socials:has(.image-fallback) {
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    font-size: 0.875rem;
 }
 
 .wordmark {
@@ -650,11 +675,6 @@ dd {
         padding-bottom: 40px;
     }
 
-    .contact-heading {
-        padding-bottom: 20px;
-        margin-bottom: 20px;
-    }
-
     .contact-details {
         grid-template-columns: 1fr auto;
         gap: 24px;
@@ -697,11 +717,8 @@ dd {
         width: min(48.3%, 202px);
     }
 
-    .section-intro, .connect-logo {
-        margin-bottom: 24px;
-    }
-
     .section-intro {
+        margin-bottom: 24px;
         font-size: 0.875rem;
     }
 

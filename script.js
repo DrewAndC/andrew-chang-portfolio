@@ -1,6 +1,25 @@
 const menu = document.querySelector(".navigation");
 const label = document.querySelector(".cursor-label");
 
+function showImageFallback(image) {
+    // Tool and project icons already have a visible name beside them.
+    if (image.getAttribute("aria-hidden") === "true") {
+        image.remove();
+        return;
+    }
+
+    image.closest(".art, .portrait")?.classList.add("image-fallback");
+    image.replaceWith(image.alt);
+}
+
+document.querySelectorAll("img").forEach((image) => {
+    if (image.complete) {
+        if (!image.naturalWidth) showImageFallback(image);
+    } else {
+        image.addEventListener("error", () => showImageFallback(image), { once: true });
+    }
+});
+
 document.addEventListener("click", (event) => {
     if (!menu.contains(event.target) || event.target.closest("a")) {
         menu.open = false;
@@ -24,7 +43,7 @@ function hoverText(target) {
     const link = target.closest("a");
     if (link) {
         if (link.matches(".git-link")) return "slither to github!";
-        if (link.matches(".socials a")) return "connect on " + link.querySelector("img").alt;
+        if (link.matches(".socials a")) return "connect on " + (link.querySelector("img")?.alt || link.textContent.trim());
         return link.dataset.hover;
     }
 
