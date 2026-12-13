@@ -12,6 +12,9 @@ function showImageFallback(image) {
     image.replaceWith(image.alt);
 }
 
+// Initialise the colour layers before attaching image fallbacks to all copies.
+setupToolbox(document.querySelector(".tool-reveal"));
+
 document.querySelectorAll("img").forEach((image) => {
     if (image.complete) {
         if (!image.naturalWidth) showImageFallback(image);
@@ -50,8 +53,6 @@ function hoverText(target) {
     if (target.closest(".project-card, .navigation summary")) {
         return target.closest("details").open ? "compress −" : "expand +";
     }
-
-    return target.closest(".tool-list li")?.dataset.hover;
 }
 
 let pointer;
@@ -89,3 +90,159 @@ document.addEventListener("toggle", updateLabel, true);
 document.documentElement.addEventListener("pointerleave", hideLabel);
 window.addEventListener("scroll", hideLabel);
 window.addEventListener("blur", hideLabel);
+
+function setupToolbox(card) {
+    if (!card || !card.animate) return;
+    const toggle = card.querySelector(".tool-toggle");
+    const tools = card.querySelector(".tool-list");
+    const mark = document.getElementById("andrew-mark");
+
+    // Both palettes share the same moving logo, with opposite colours inside it.
+    const normal = document.createElement("div");
+    normal.className = "tool-palette is-front";
+    const logo = tools.cloneNode(true);
+    logo.classList.add("logo-layer", "full-colour");
+    logo.setAttribute("aria-hidden", "true");
+    normal.append(tools, logo);
+
+    const inverse = normal.cloneNode(true);
+    inverse.className = "tool-palette inverse";
+    inverse.setAttribute("aria-hidden", "true");
+    inverse.firstElementChild.classList.add("full-colour");
+    inverse.lastElementChild.classList.remove("full-colour");
+    card.prepend(normal, inverse);
+    toggle.hidden = false;
+
+    let frame = 0;
+    let x, y;
+    let inverted = false;
+    let spread;
+    let holding = false;
+    let releaseTimer;
+
+    function showAt(clientX, clientY) {
+        x = clientX;
+        y = clientY;
+        if (frame) return;
+        frame = requestAnimationFrame(() => {
+            frame = 0;
+            const bounds = card.getBoundingClientRect();
+            // Fit the original 963 × 738 mark to the current grid.
+            const width = Math.min(320, Math.max(172, bounds.width * 0.26), bounds.width * 0.62);
+            mark.setAttribute("transform", "translate(" + (x - bounds.left) + " " +
+                (y - bounds.top) + ") scale(" + width / 963 + ")");
+            card.classList.add("is-active");
+        });
+    }
+
+    function hide() {
+        cancelAnimationFrame(frame);
+        frame = 0;
+        card.classList.remove("is-active");
+        if (holding) {
+            clearTimeout(releaseTimer);
+            holding = false;
+            spread.cancel();
+            setFront(inverted);
+        }
+    }
+
+    window.addEventListener("resize", hide);
+    window.addEventListener("scroll", hide, { passive: true });
+
+    const noHover = window.matchMedia("(hover: none)");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    function isTouch(event) {
+        return event.pointerType === "touch" || (event.pointerType !== "mouse" && noHover.matches);
+    }
+
+    function track(event) {
+        if (!event.isPrimary || isTouch(event)) return;
+        showAt(event.clientX, event.clientY);
+    }
+
+    function setFront(useInverse) {
+        normal.classList.toggle("is-front", !useInverse);
+        inverse.classList.toggle("is-front", useInverse);
+    }
+
+    function revealAt(clientX, clientY, temporary = false) {
+        if (temporary || holding) hide();
+        spread?.cancel();
+        if (temporary) {
+            if (inverted) return;
+            holding = true;
+        } else {
+            inverted = !inverted;
+            toggle.setAttribute("aria-pressed", String(inverted));
+        }
+        const useInverse = temporary || inverted;
+        setFront(useInverse);
+
+        const bounds = card.getBoundingClientRect();
+        const left = clientX - bounds.left;
+        const top = clientY - bounds.top;
+        const origin = " at " + left + "px " + top + "px)";
+        const reach = Math.hypot(Math.max(left, bounds.width - left),
+            Math.max(top, bounds.height - top));
+        spread = (useInverse ? inverse : normal).animate([
+            { clipPath: "circle(0px" + origin },
+            { clipPath: "circle(" + Math.ceil(reach) + "px" + origin }
+        ], {
+            duration: reducedMotion.matches ? 320 : 1120,
+            easing: "cubic-bezier(.35, .1, .25, 1)",
+            fill: temporary ? "both" : "none"
+        });
+    }
+
+    function release(event) {
+        if (!event.isPrimary || !holding) return;
+        // Keep even a quick tap visible before the circle recedes.
+        const delay = Math.max(0, 220 - spread.currentTime);
+        releaseTimer = setTimeout(() => {
+            spread.reverse();
+            spread.onfinish = hide;
+        }, delay);
+    }
+
+    toggle.addEventListener("pointerenter", track);
+    toggle.addEventListener("pointerdown", (event) => {
+        if (event.isPrimary && event.button === 0) {
+            revealAt(event.clientX, event.clientY, isTouch(event));
+        }
+    });
+    toggle.addEventListener("pointermove", track);
+    toggle.addEventListener("pointerup", release);
+    toggle.addEventListener("pointerleave", (event) => {
+        if (!isTouch(event)) hide();
+    });
+    toggle.addEventListener("pointercancel", hide);
+    toggle.addEventListener("blur", hide);
+    window.addEventListener("blur", hide);
+
+    let selected = 0;
+    function highlightTool() {
+        const tile = tools.children[selected].getBoundingClientRect();
+        showAt(tile.left + tile.width / 2, tile.top + tile.height / 2);
+    }
+
+    toggle.addEventListener("focus", () => {
+        if (toggle.matches(":focus-visible")) highlightTool();
+    });
+    // Pointer presses start immediately. Native button activation handles the keyboard.
+    toggle.addEventListener("click", (event) => {
+        if (event.detail !== 0 || event.pointerType) return;
+        if (!card.classList.contains("is-active")) highlightTool();
+        revealAt(x, y);
+    });
+    toggle.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") return hide();
+        const columns = getComputedStyle(tools).gridTemplateColumns.split(" ").length;
+        const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -columns, ArrowDown: columns }[event.key];
+        if (!step) return;
+        event.preventDefault();
+        selected = Math.max(0, Math.min(tools.children.length - 1, selected + step));
+        highlightTool();
+    });
+}

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Toolbox · Particle reveal preview</title>
+    <link rel="stylesheet" href="../../style.css">
+    <style>
+        body {
+            min-height: 100svh;
+            display: grid;
+            align-items: center;
+            padding-block: var(--section-gap);
+        }
+
+        main {
+            min-width: 0;
+        }
+
+        .reveal-card {
+            position: relative;
+            overflow: hidden;
+            border-bottom-right-radius: var(--card-corner);
+            background: var(--accent);
+            touch-action: pan-y pinch-zoom;
+            user-select: none;
+        }
+
+        .reveal-card:focus-visible {
+            outline: 2px solid var(--ink);
+            outline-offset: 5px;
+        }
+
+        .reveal-card .tool-list {
+            pointer-events: none;
+        }
+
+        .reveal-card .tool-list li::before {
+            content: none;
+        }
+
+        /* One full-colour layer, shared by the centre and all eight particles. */
+        .reveal-layer {
+            position: absolute;
+            inset: 0;
+            background: var(--cream);
+            color: var(--accent);
+            clip-path: url(#particle-window);
+        }
+
+        .reveal-layer img, .reveal-layer .adobe {
+            filter: none;
+        }
+
+        #particle-window circle {
+            transform-origin: 0 0;
+            transform: scale(0);
+            transition: transform 260ms cubic-bezier(.4, 0, .5, 1);
+        }
+
+        #particle-window.open .centre {
+            transform: scale(1);
+        }
+
+        #particle-window.open .drop {
+            transform: translate(var(--rest-x), var(--rest-y)) scale(.67);
+            transition: transform 440ms cubic-bezier(.18, .74, .23, 1) var(--delay);
+        }
+
+        #particle-window.open.spread .drop {
+            transform: translate(var(--open-x), var(--open-y)) scale(1);
+            transition-duration: 320ms;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            #particle-window circle, #particle-window.open .drop {
+                transition: transform 160ms ease-out;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <section class="toolbox" id="toolbox" aria-labelledby="toolbox-heading">
+            <div class="section-intro">
+                <h2 class="art toolbox-logo" id="toolbox-heading">
+                    <img src="../../icons/branding/toolbox-wordmark.svg" alt="Toolbox">
+                </h2>
+                <p>my favourite tools</p>
+            </div>
+
+            <!-- Map the logos' light and dark tones to the portfolio palette. -->
+            <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+                <filter id="tool-ink" color-interpolation-filters="sRGB">
+                    <feColorMatrix type="saturate" values="0"/>
+                    <feComponentTransfer>
+                        <feFuncR type="table" tableValues=".98 .98 .98 .92 .55"/>
+                        <feFuncG type="table" tableValues=".965 .965 .825 .55 .075"/>
+                        <feFuncB type="table" tableValues=".933 .933 .795 .54 .13"/>
+                    </feComponentTransfer>
+                </filter>
+                <clipPath id="particle-window" clipPathUnits="userSpaceOnUse">
+                    <circle class="centre" r="100"/>
+                </clipPath>
+            </svg>
+            <div class="reveal-card" role="group" aria-label="Toolbox particle preview. Use the arrow keys to move the reveal." tabindex="0">
+                <ul class="tool-list">
+                    <li><img src="../../icons/toolbox/brand/python.svg" alt="Python" aria-hidden="true">Python</li>
+                    <li><img src="../../icons/toolbox/brand/vs-code.svg" alt="Visual Studio Code" aria-hidden="true">VS Code</li>
+                    <li><img src="../../icons/toolbox/brand/github.svg" alt="GitHub" aria-hidden="true">GitHub</li>
+                    <li><img src="../../icons/toolbox/brand/android-studio.svg" alt="Android Studio" aria-hidden="true">Android Studio</li>
+                    <li><img src="../../icons/toolbox/brand/microchip-studio.svg" alt="Microchip Studio" aria-hidden="true">Microchip Studio</li>
+                    <li><img src="../../icons/toolbox/brand/figma.svg" alt="Figma" aria-hidden="true">Figma</li>
+                    <li><img class="adobe" src="../../icons/toolbox/brand/illustrator.svg" alt="Adobe Illustrator" aria-hidden="true">Adobe Illustrator</li>
+                    <li><img class="adobe" src="../../icons/toolbox/brand/photoshop.svg" alt="Adobe Photoshop" aria-hidden="true">Adobe Photoshop</li>
+                    <li>
+                        <span class="agent-icons">
+                            <img src="../../icons/toolbox/brand/claude.svg" alt="Claude" aria-hidden="true">
+                            <img src="../../icons/toolbox/brand/codex-mark.svg" alt="OpenAI Codex" aria-hidden="true">
+                        </span>
+                        <span>Agentic Programming <small>Claude &amp; ChatGPT Codex</small></span>
+                    </li>
+                    <li><img src="../../icons/toolbox/full-stack.svg" alt="Full-stack development" aria-hidden="true">Full Stack Development</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+    <script>
+        const card = document.querySelector(".reveal-card");
+        const tools = card.querySelector(".tool-list");
+        const reveal = tools.cloneNode(true);
+        reveal.classList.add("reveal-layer");
+        reveal.setAttribute("aria-hidden", "true");
+        card.append(reveal);
+
+        // Fixed pattern in a 100-unit radius. Never spawn particles on pointer movement.
+        const mask = document.getElementById("particle-window");
+        const drops = [
+            // Angle, radius, resting distance, expanded distance
+            [-108, 14, 114, 144], [-63, 23, 105, 137],
+            [-28,  8, 122, 166], [ 22, 17, 118, 149],
+            [ 58, 10, 111, 157], [ 98, 22, 105, 132],
+            [145, 13, 115, 151], [191,  9, 121, 163]
+        ];
+
+        drops.forEach(([degrees, radius, rest, open], index) => {
+            const dot = document.createElementNS(mask.namespaceURI, "circle");
+            const angle = degrees * Math.PI / 180;
+            dot.setAttribute("class", "drop");
+            dot.setAttribute("r", radius);
+            dot.style.setProperty("--delay", (index % 3) * 22 + "ms");
+            for (const [name, distance] of [["rest", rest], ["open", open]]) {
+                dot.style.setProperty("--" + name + "-x", Math.cos(angle) * distance + "px");
+                dot.style.setProperty("--" + name + "-y", Math.sin(angle) * distance + "px");
+            }
+            mask.append(dot);
+        });
+
+        let frame = 0;
+        let settle;
+        let x, y;
+        let selected = 0;
+
+        // Coalesce pointer events into one position update per frame. No idle loop.
+        function showAt(clientX, clientY) {
+            x = clientX;
+            y = clientY;
+            if (frame) return;
+            frame = requestAnimationFrame(() => {
+                frame = 0;
+                const bounds = card.getBoundingClientRect();
+                const radius = Math.min(118, Math.max(62, bounds.width * .105));
+                mask.setAttribute("transform", "translate(" + (x - bounds.left) + " " +
+                    (y - bounds.top) + ") scale(" + radius / 100 + ")");
+                mask.classList.add("open", "spread");
+                clearTimeout(settle);
+                settle = setTimeout(() => mask.classList.remove("spread"), 210);
+            });
+        }
+
+        function hide() {
+            cancelAnimationFrame(frame);
+            frame = 0;
+            clearTimeout(settle);
+            mask.classList.remove("open", "spread");
+        }
+
+        function track(event) {
+            if (event.isPrimary) showAt(event.clientX, event.clientY);
+        }
+
+        card.addEventListener("pointerenter", track);
+        card.addEventListener("pointerdown", track);
+        card.addEventListener("pointermove", track);
+        card.addEventListener("pointerleave", hide);
+        card.addEventListener("pointercancel", hide);
+        card.addEventListener("blur", hide);
+        window.addEventListener("blur", hide);
+        window.addEventListener("scroll", hide, { passive: true });
+        window.addEventListener("resize", hide);
+
+        function highlightTool() {
+            const tile = tools.children[selected].getBoundingClientRect();
+            showAt(tile.left + tile.width / 2, tile.top + tile.height / 2);
+        }
+
+        card.addEventListener("focus", () => {
+            if (card.matches(":focus-visible")) highlightTool();
+        });
+        card.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") return hide();
+            const columns = getComputedStyle(tools).gridTemplateColumns.split(" ").length;
+            const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -columns, ArrowDown: columns }[event.key];
+            if (!step) return;
+            event.preventDefault();
+            selected = Math.max(0, Math.min(tools.children.length - 1, selected + step));
+            highlightTool();
+        });
+    </script>
+</body>
+</html>

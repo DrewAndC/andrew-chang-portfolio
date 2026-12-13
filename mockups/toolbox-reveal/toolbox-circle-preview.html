@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Toolbox · Circle reveal preview</title>
+    <link rel="stylesheet" href="../../style.css">
+    <style>
+        @property --reveal-radius {
+            syntax: "<length>";
+            inherits: true;
+            initial-value: 0px;
+        }
+
+        body {
+            min-height: 100svh;
+            display: grid;
+            align-items: center;
+            padding-block: var(--section-gap);
+        }
+
+        main {
+            min-width: 0;
+        }
+
+        .reveal-card {
+            position: relative;
+            container-type: inline-size;
+            overflow: hidden;
+            border-bottom-right-radius: var(--card-corner);
+            background: var(--accent);
+            touch-action: pan-y pinch-zoom;
+            user-select: none;
+        }
+
+        .reveal-card:focus-visible {
+            outline: 2px solid var(--ink);
+            outline-offset: 5px;
+        }
+
+        /* Keep the centre clear and feather just the outer rim. */
+        .reveal-card::before, .reveal-card .tool-list {
+            --spotlight: radial-gradient(
+                circle var(--reveal-radius) at var(--x, 50%) var(--y, 50%),
+                black 0% 68%,
+                rgb(0 0 0 / 96%) 72%,
+                rgb(0 0 0 / 85%) 76%,
+                rgb(0 0 0 / 50%) 84%,
+                rgb(0 0 0 / 15%) 92%,
+                rgb(0 0 0 / 4%) 96%,
+                transparent 100%
+            );
+            pointer-events: none;
+            transition: --reveal-radius 230ms cubic-bezier(.2, .7, .3, 1);
+        }
+
+        .reveal-card::before, .reveal-layer {
+            position: absolute;
+            inset: 0;
+            -webkit-mask-image: var(--spotlight);
+            mask-image: var(--spotlight);
+        }
+
+        .reveal-card::before {
+            content: "";
+            background: var(--cream);
+        }
+
+        /* A single text layer keeps the labels legible through the fade. */
+        .reveal-card .tool-list:first-child {
+            position: relative;
+            color: transparent;
+            background: radial-gradient(
+                circle var(--reveal-radius) at var(--x, 50%) var(--y, 50%),
+                var(--accent) 62%, var(--ink) 83% 90%, var(--cream) 90%
+            );
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+
+        .reveal-layer {
+            background: transparent;
+            color: transparent;
+        }
+
+        .reveal-layer img, .reveal-layer .adobe {
+            filter: none;
+        }
+
+        .reveal-card .tool-list li::before {
+            content: none;
+        }
+
+        .is-active::before, .is-active .tool-list {
+            --reveal-radius: clamp(98px, 15.5cqw, 190px);
+        }
+
+        @media (max-width: 680px) {
+            .is-active::before, .is-active .tool-list {
+                --reveal-radius: clamp(94px, 31cqw, 164px);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal-card::before, .reveal-card .tool-list { transition: none; }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <section class="toolbox" id="toolbox" aria-labelledby="toolbox-heading">
+            <div class="section-intro">
+                <h2 class="art toolbox-logo" id="toolbox-heading">
+                    <img src="../../icons/branding/toolbox-wordmark.svg" alt="Toolbox">
+                </h2>
+                <p>my favourite tools</p>
+            </div>
+
+            <!-- Map the logos' light and dark tones to the portfolio palette. -->
+            <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+                <filter id="tool-ink" color-interpolation-filters="sRGB">
+                    <feColorMatrix type="saturate" values="0"/>
+                    <feComponentTransfer>
+                        <feFuncR type="table" tableValues=".98 .98 .98 .92 .55"/>
+                        <feFuncG type="table" tableValues=".965 .965 .825 .55 .075"/>
+                        <feFuncB type="table" tableValues=".933 .933 .795 .54 .13"/>
+                    </feComponentTransfer>
+                </filter>
+            </svg>
+            <div class="reveal-card" role="group" aria-label="Toolbox colour preview. Use the arrow keys to move the circle." tabindex="0">
+                <ul class="tool-list">
+                    <li><img src="../../icons/toolbox/brand/python.svg" alt="Python" aria-hidden="true">Python</li>
+                    <li><img src="../../icons/toolbox/brand/vs-code.svg" alt="Visual Studio Code" aria-hidden="true">VS Code</li>
+                    <li><img src="../../icons/toolbox/brand/github.svg" alt="GitHub" aria-hidden="true">GitHub</li>
+                    <li><img src="../../icons/toolbox/brand/android-studio.svg" alt="Android Studio" aria-hidden="true">Android Studio</li>
+                    <li><img src="../../icons/toolbox/brand/microchip-studio.svg" alt="Microchip Studio" aria-hidden="true">Microchip Studio</li>
+                    <li><img src="../../icons/toolbox/brand/figma.svg" alt="Figma" aria-hidden="true">Figma</li>
+                    <li><img class="adobe" src="../../icons/toolbox/brand/illustrator.svg" alt="Adobe Illustrator" aria-hidden="true">Adobe Illustrator</li>
+                    <li><img class="adobe" src="../../icons/toolbox/brand/photoshop.svg" alt="Adobe Photoshop" aria-hidden="true">Adobe Photoshop</li>
+                    <li>
+                        <span class="agent-icons">
+                            <img src="../../icons/toolbox/brand/claude.svg" alt="Claude" aria-hidden="true">
+                            <img src="../../icons/toolbox/brand/codex-mark.svg" alt="OpenAI Codex" aria-hidden="true">
+                        </span>
+                        <span>Agentic Programming <small>Claude &amp; ChatGPT Codex</small></span>
+                    </li>
+                    <li><img src="../../icons/toolbox/full-stack.svg" alt="Full-stack development" aria-hidden="true">Full Stack Development</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+    <script>
+        const card = document.querySelector(".reveal-card");
+        const tools = card.querySelector(".tool-list");
+        const reveal = tools.cloneNode(true);
+        reveal.classList.add("reveal-layer");
+        reveal.setAttribute("aria-hidden", "true");
+        card.append(reveal);
+
+        // Both grids share a single coordinate system, including across row boundaries.
+        function showAt(x, y) {
+            const bounds = card.getBoundingClientRect();
+            card.style.setProperty("--x", (x - bounds.left) / bounds.width * 100 + "%");
+            card.style.setProperty("--y", (y - bounds.top) / bounds.height * 100 + "%");
+            card.classList.add("is-active");
+        }
+
+        function hide() {
+            card.classList.remove("is-active");
+        }
+
+        function track(event) {
+            if (event.isPrimary) showAt(event.clientX, event.clientY);
+        }
+
+        card.addEventListener("pointerenter", track);
+        card.addEventListener("pointerdown", track);
+        card.addEventListener("pointermove", track);
+        card.addEventListener("pointerleave", hide);
+        card.addEventListener("pointercancel", hide);
+        card.addEventListener("blur", hide);
+        window.addEventListener("blur", hide);
+
+        let selected = 0;
+        function highlightTool() {
+            const tile = tools.children[selected].getBoundingClientRect();
+            showAt(tile.left + tile.width / 2, tile.top + tile.height / 2);
+        }
+
+        card.addEventListener("focus", () => {
+            if (card.matches(":focus-visible")) highlightTool();
+        });
+        card.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") return hide();
+            const columns = getComputedStyle(tools).gridTemplateColumns.split(" ").length;
+            const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -columns, ArrowDown: columns }[event.key];
+            if (!step) return;
+            event.preventDefault();
+            selected = Math.max(0, Math.min(tools.children.length - 1, selected + step));
+            highlightTool();
+        });
+    </script>
+</body>
+</html>

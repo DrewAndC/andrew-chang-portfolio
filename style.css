@@ -445,29 +445,6 @@ s {
     filter: brightness(1.65) url(#tool-ink);
 }
 
-.tool-list li:hover {
-    background: var(--cream);
-    color: var(--accent);
-}
-
-.tool-list li:hover img {
-    filter: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-    .tool-list li {
-        transition: color 0.2s, background-color 0.2s;
-    }
-
-    .tool-list img {
-        transition: transform 0.25s ease-out;
-    }
-
-    .tool-list li:hover img {
-        transform: translateY(-5px) scale(1.06);
-    }
-}
-
 .tool-list small {
     display: block;
     font-size: 0.8em;
@@ -475,19 +452,76 @@ s {
     text-wrap: balance;
 }
 
-.tool-list li::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 22%;
-    height: 56%;
-    border-left: 1px solid rgb(250 246 238 / 35%);
+/* Keep the animated layers below the sticky navigation. */
+.tool-reveal {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-bottom-right-radius: var(--card-corner);
+    background: var(--accent);
 }
 
-@media (min-width: 681px) {
-    .tool-list li:nth-child(5n + 1)::before {
-        content: none;
-    }
+.tool-toggle {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    touch-action: pan-y pinch-zoom;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.tool-reveal:has(.tool-toggle:focus-visible) {
+    outline: 2px solid var(--ink);
+    outline-offset: 5px;
+}
+
+.tool-toggle:focus-visible {
+    outline: none;
+}
+
+.tool-palette {
+    position: relative;
+    pointer-events: none;
+    user-select: none;
+}
+
+.tool-palette.inverse, .logo-layer {
+    position: absolute;
+    inset: 0;
+}
+
+.tool-palette.is-front {
+    z-index: 1;
+}
+
+.full-colour {
+    background: #fff;
+    color: var(--accent);
+}
+
+.full-colour img, .full-colour .adobe {
+    filter: none;
+}
+
+.logo-layer {
+    clip-path: url(#andrew-mark);
+    opacity: 0;
+}
+
+.tool-reveal.is-active .tool-toggle {
+    cursor: none;
+}
+
+.tool-reveal.is-active .logo-layer {
+    opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .logo-layer { transition: opacity 150ms ease-out; }
 }
 
 footer {
@@ -729,10 +763,6 @@ dd {
     .tool-list {
         grid-template-columns: repeat(2, 1fr);
         font-size: 0.875rem;
-    }
-
-    .tool-list li:nth-child(odd)::before {
-        content: none;
     }
 
     .project-grid {
