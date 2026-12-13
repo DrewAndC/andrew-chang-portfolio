@@ -13,7 +13,6 @@
     --card-corner: 28px;
     scroll-padding-top: 96px;
     --section-gap: 50px;
-    --column-gap: clamp(32px, 5.5vw, 80px);
     --heading-size: 2rem;
 }
 
@@ -50,7 +49,7 @@ a {
     text-decoration: none;
 }
 
-:is(.contact-label, .menu a, .contact-details a:not(.art), .project-info a):is(:hover, :focus-visible) {
+:is(.contact-label, .menu a, .contact-details a:not(.art), .project-info a, .resume-link, .site-credits a):is(:hover, :focus-visible) {
     color: var(--accent);
     text-decoration: line-through;
 }
@@ -155,7 +154,7 @@ summary::-webkit-details-marker {
         transition: background-color 0.2s, color 0.2s;
     }
 
-    .contact-label, .menu a, .contact-details a:not(.art), .project-info a {
+    .contact-label, .menu a, .contact-details a:not(.art), .project-info a, .resume-link, .site-credits a {
         transition: color 0.2s;
     }
 
@@ -177,12 +176,8 @@ main > section + section, footer {
     margin-top: var(--section-gap);
 }
 
-.about, .technical {
-    display: grid;
-    gap: 50px var(--column-gap);
-}
-
 .about {
+    display: grid;
     grid-template-columns: 1fr 25.6%;
     column-gap: 4.8%;
     align-items: center;
@@ -206,7 +201,7 @@ main > section + section, footer {
     transform-origin: 67% 27%;
 }
 
-.about p + p, .technical p + p {
+.about p + p {
     margin-top: 1.4em;
 }
 
@@ -216,12 +211,6 @@ main > section + section, footer {
 
 s {
     font-weight: bold;
-}
-
-.technical {
-    grid-template-columns: 16.8% 1fr;
-    align-items: center;
-    margin-inline: 4%;
 }
 
 .section-intro, .connect-logo {
@@ -361,7 +350,14 @@ s {
     font-weight: bold;
 }
 
-.project-info p a {
+.resume-link {
+    display: inline-block;
+    margin-top: 20px;
+    font-size: 1rem;
+    font-weight: bold;
+}
+
+.project-info p a, .resume-link {
     text-decoration: underline;
     text-underline-offset: 0.15em;
 }
@@ -479,6 +475,22 @@ footer {
     padding-bottom: 65px;
 }
 
+.site-credits {
+    max-width: 76ch;
+    margin-top: var(--section-gap);
+    font-size: clamp(0.875rem, 1.15vw, 1rem);
+    line-height: 1.6;
+    text-wrap: pretty;
+}
+
+.site-credits p + p {
+    margin-top: 0.75em;
+}
+
+.site-credits a {
+    font-weight: bold;
+}
+
 .contact-card {
     background: var(--cream);
     border-bottom-right-radius: var(--card-corner);
@@ -544,16 +556,6 @@ dd {
     --crop-y: -41.75%;
 }
 
-.technical-logo {
-    width: 190px;
-    margin-bottom: 36px;
-    justify-self: center;
-    aspect-ratio: 710 / 702;
-    --crop-width: 710;
-    --crop-x: -32.25%;
-    --crop-y: -32.45%;
-}
-
 .projects-logo {
     width: 310px;
     aspect-ratio: 1480 / 236;
@@ -605,10 +607,6 @@ dd {
 @media (max-width: 1150px) {
     :root {
         --heading-size: 1.5rem;
-    }
-
-    .technical {
-        margin-inline: 0;
     }
 
     .tool-list {
@@ -681,7 +679,7 @@ dd {
 }
 
 @media (max-width: 680px) {
-    .about, .technical {
+    .about {
         grid-template-columns: 1fr;
         gap: 32px;
     }
@@ -689,11 +687,6 @@ dd {
     .portrait {
         max-width: 347px;
         justify-self: center;
-    }
-
-    .technical-logo {
-        width: 110px;
-        margin-bottom: 0;
     }
 
     .projects-logo {
