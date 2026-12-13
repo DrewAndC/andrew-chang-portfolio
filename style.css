@@ -392,6 +392,36 @@ s {
     max-width: calc(100vw - 32px);
 }
 
+.tool-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.tool-prompt {
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: bold;
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid;
+    border-bottom-right-radius: 16px;
+    padding: 7px 16px 7px 12px;
+    cursor: pointer;
+}
+
+.tool-prompt[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+}
+
+.tool-prompt:is(:hover, :focus-visible) {
+    background: var(--cream);
+    color: var(--accent);
+    text-decoration: line-through;
+}
+
 .tool-list {
     --icon-size: 66px;
     display: grid;
@@ -758,6 +788,12 @@ dd {
 
     .toolbox-logo {
         width: min(52%, 215px);
+    }
+
+    .tool-actions {
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 6px;
     }
 
     .tool-list {

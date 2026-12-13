@@ -94,6 +94,7 @@ window.addEventListener("blur", hideLabel);
 function setupToolbox(card) {
     if (!card || !card.animate) return;
     const toggle = card.querySelector(".tool-toggle");
+    const promptButton = document.querySelector(".tool-prompt");
     const tools = card.querySelector(".tool-list");
     const mark = document.getElementById("andrew-mark");
 
@@ -112,6 +113,7 @@ function setupToolbox(card) {
     inverse.lastElementChild.classList.remove("full-colour");
     card.prepend(normal, inverse);
     toggle.hidden = false;
+    promptButton.hidden = false;
 
     let frame = 0;
     let x, y;
@@ -176,6 +178,7 @@ function setupToolbox(card) {
         } else {
             inverted = !inverted;
             toggle.setAttribute("aria-pressed", String(inverted));
+            promptButton.setAttribute("aria-pressed", String(inverted));
         }
         const useInverse = temporary || inverted;
         setFront(useInverse);
@@ -205,6 +208,11 @@ function setupToolbox(card) {
             spread.onfinish = hide;
         }, delay);
     }
+
+    promptButton.addEventListener("click", () => {
+        const button = promptButton.getBoundingClientRect();
+        revealAt(button.left + button.width / 2, card.getBoundingClientRect().top);
+    });
 
     toggle.addEventListener("pointerenter", track);
     toggle.addEventListener("pointerdown", (event) => {
