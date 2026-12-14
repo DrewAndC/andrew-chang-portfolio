@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="format-detection" content="telephone=no, email=no, address=no">
+    <meta name="robots" content="noindex">
+    <title>Andrew Chang | Fixed background logo preview</title>
+    <link rel="stylesheet" href="../../style.css">
+    <script src="../../script.js" defer></script>
+    <style>
+        body {
+            isolation: isolate;
+        }
+
+        /* Crop the transparent artboard around the stacked AND/REW mark. */
+        body::before {
+            content: "";
+            position: fixed;
+            z-index: -1;
+            pointer-events: none;
+            right: clamp(12px, 1.6vw, 28px);
+            bottom: max(clamp(12px, 1.6vw, 28px), env(safe-area-inset-bottom));
+            width: min(clamp(190px, 30vw, 500px), 50vw, 56vh);
+            aspect-ratio: 968 / 744;
+            background: var(--accent);
+            -webkit-mask: url("../../DREW (Logo) svg updated/logo_secondary.svg") 49.7% 48.3% / 155% auto no-repeat;
+            mask: url("../../DREW (Logo) svg updated/logo_secondary.svg") 49.7% 48.3% / 155% auto no-repeat;
+            opacity: 0.16;
+        }
+    </style>
+</head>
+<body id="top">
+    <header class="site-header">
+        <nav class="nav-panel" aria-label="Main navigation">
+            <div class="nav-brand">
+                <a class="art wordmark" href="#top" aria-label="Andrew Chang, back to top" data-hover="JUMP JUMP JUMP">
+                    <img src="../../icons/branding/andrew-chang-wordmark.svg" alt="Andrew Chang">
+                </a>
+                <a class="contact-label" href="#contact" data-hover="fancy a chat?">Coffee?</a>
+            </div>
+            <details class="navigation">
+                <summary aria-label="Navigation menu">
+                    <svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                        <path d="M2 12H22"/>
+                        <path d="M2 12H22"/>
+                    </svg>
+                </summary>
+                <ul class="menu">
+                    <li><a href="#about" data-hover="more about me!!!">About Me</a></li>
+                    <li><a href="#projects" data-hover="exploration">Projects</a></li>
+                    <li><a href="#toolbox" data-hover="can we fix it?">Toolbox</a></li>
+                </ul>
+            </details>
+        </nav>
+    </header>
+
+    <main>
+        <section class="about" id="about">
+            <div>
+                <h1>Kia ora e hoa!~</h1>
+                <p>
+                    A tiny bit about <strong>me</strong>, <span class="accent">because_i_am_more_than_just_this = True</span>
+                    I’m currently a student studying Computer Systems Engineering at the University of Auckland.
+                    Point 1: I enjoy my research about <strong>AI</strong> and how <strong>automation</strong> is a meaningful
+                    investment in many sectors. Point 2: I am super invested in experiencing how
+                    <strong>intentional UX design</strong> creates happy humans!
+                </p>
+                <p>
+                    Outside of just being a student <s>slaving away</s> working hard completing assignments and group
+                    projects, I enjoy sports and recreation. I competed at a <strong>semi pro</strong> level in
+                    THE FASTEST RACKET SPORT IN THE WORLD (badminton), representing <strong>Waikato</strong>,
+                    traveling across <strong>Aotearoa</strong>, and competing in various tournaments. Now my activity of
+                    choice is <strong>football</strong>! I also enjoy digital design, art, and connecting with <strong>you</strong>!
+                </p>
+                <p>
+                    I’ve designed circuit boards, programmed microcontrollers in <strong>embedded C</strong> and
+                    developed software in <strong>Python</strong> and <strong>Java</strong>. I’m exploring how
+                    <strong>AI agents</strong> can help teams
+                    automate repetitive tasks. Training new co-workers, teaching and coordinating volunteers have taught me
+                    to explain ideas clearly and adapt to different audiences.
+                </p>
+            </div>
+            <div class="portrait">
+                <img src="../../images/andrew-chang-portrait.jpeg" alt="Andrew Chang seated at a restaurant">
+            </div>
+        </section>
+
+        <section class="projects" id="projects">
+            <div class="section-intro">
+                <h2 class="art projects-logo">
+                    <a href="#projects"><img src="../../icons/branding/projects-wordmark.svg" alt="Projects"></a>
+                </h2>
+                <p>2025 — 2026</p>
+            </div>
+
+            <div class="project-grid">
+                <details class="project-card pc" name="projects">
+                    <summary>
+                        <span class="project-meta">Android app <span>2026</span></span>
+                        <span class="project-name">PieceByPc</span>
+                    </summary>
+                    <div class="project-info">
+                        <p>I built an Android app for comparing PC parts side by side. You can filter components, save a wish list and check whether the parts work together.</p>
+                        <p>Java · Kotlin · XML · Firebase</p>
+                        <a class="git-link" href="https://github.com/DrewAndC/Android-PC-Part-Browsing-App" target="_blank" rel="noopener" aria-label="Explore Git for PieceByPc">Explore Git ↗</a>
+                    </div>
+                </details>
+                <details class="project-card forecast" name="projects">
+                    <summary>
+                        <span class="project-meta">Desktop app <span>2026</span></span>
+                        <span class="project-name">Financial Forecasting</span>
+                    </summary>
+                    <div class="project-info">
+                        <p>I built a desktop app that imports financial data from CSV files. It plots changes over time and uses historical figures to forecast trends.</p>
+                        <p>Python · PyQt6 · Matplotlib</p>
+                        <a class="git-link" href="https://github.com/DrewAndC/Data-management-desktop-app" target="_blank" rel="noopener" aria-label="Explore Git for Financial Forecasting">Explore Git ↗</a>
+                    </div>
+                </details>
+                <details class="project-card energy" name="projects">
+                    <summary>
+                        <span class="project-meta">Embedded systems <span>2026</span></span>
+                        <span class="project-name">Energy Monitor</span>
+                    </summary>
+                    <div class="project-info">
+                        <p>I designed a two-layer circuit board and wrote firmware for an ATmega328P monitor that measures and displays voltage, current, average power and energy.</p>
+                        <p>Embedded C · LTspice · Proteus · Altium Designer</p>
+                    </div>
+                </details>
+                <details class="project-card routes" name="projects">
+                    <summary>
+                        <span class="project-meta">Route planning <span>2025</span></span>
+                        <span class="project-name">Country Continent Calculator</span>
+                    </summary>
+                    <div class="project-info">
+                        <p>I implemented and tested route-finding algorithms for a desktop app that calculates the shortest distance between countries and finds fuel-efficient routes.</p>
+                        <p>Java · Maven</p>
+                        <a class="git-link" href="https://github.com/DrewAndC/Country-continent-calculator" target="_blank" rel="noopener" aria-label="Explore Git for Country Continent Calculator">Explore Git ↗</a>
+                    </div>
+                </details>
+                <details class="project-card church" name="projects">
+                    <summary>
+                        <span class="project-meta">Full-stack website <span>In progress</span></span>
+                        <span class="project-name">
+                            <span class="youth-title">
+                                <img src="../../icons/projects/hmc-youth-logo.svg" alt="HMC Youth NZ" aria-hidden="true">
+                                HMC Youth Website
+                            </span>
+                        </span>
+                    </summary>
+                    <div class="project-info">
+                        <p>
+                            I’m designing the interface and building the front end and back end for
+                            <a href="https://www.instagram.com/hmcyouthnz/" target="_blank" rel="noopener" data-hover="visit HMC Youth on Instagram!" aria-label="HMC Youth NZ on Instagram">HMC Youth NZ</a>.
+                            I’m talking with youth members and leaders to understand their brand and shape a playful user experience.
+                        </p>
+                        <p>Full-stack development · UI/UX design · User research · Umbraco</p>
+                    </div>
+                </details>
+            </div>
+            <a class="resume-link" href="../../andrew_chang_resume.pdf" target="_blank" rel="noopener"
+               data-hover="my CV in full!" aria-label="View full resume (PDF, opens in a new tab)">View full resume ↗</a>
+        </section>
+        <section class="toolbox" id="toolbox" aria-labelledby="toolbox-heading">
+            <div class="section-intro">
+                <h2 class="art toolbox-logo" id="toolbox-heading">
+                    <img src="../../icons/branding/toolbox-wordmark.svg" alt="Toolbox">
+                </h2>
+                <div class="tool-actions">
+                    <p>my favourite tools</p>
+                    <button type="button" class="tool-prompt" aria-label="click the box to show original tool colours" aria-pressed="false" aria-controls="tool-card" hidden>click the box</button>
+                </div>
+            </div>
+
+            <!-- Map the logos' light and dark tones to the portfolio palette. -->
+            <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+                <filter id="tool-ink" color-interpolation-filters="sRGB">
+                    <feColorMatrix type="saturate" values="0"/>
+                    <feComponentTransfer>
+                        <feFuncR type="table" tableValues=".98 .98 .98 .92 .55"/>
+                        <feFuncG type="table" tableValues=".965 .965 .825 .55 .075"/>
+                        <feFuncB type="table" tableValues=".933 .933 .795 .54 .13"/>
+                    </feComponentTransfer>
+                </filter>
+                <!-- Six outlines from logo_secondary.svg, centred on the pointer. -->
+                <clipPath id="andrew-mark" clipPathUnits="userSpaceOnUse">
+                    <path transform="translate(-507.115286 -14.370654)" d="M 162.21875 -250.703125 L 139.109375 -175.984375 L 216.296875 -175.984375 L 193.1875 -250.703125 C 191.875 -253.648438 190.476562 -255.78125 189 -257.09375 C 187.53125 -258.40625 185.8125 -259.0625 183.84375 -259.0625 L 171.5625 -259.0625 C 169.59375 -259.0625 167.867188 -258.40625 166.390625 -257.09375 C 164.921875 -255.78125 163.53125 -253.648438 162.21875 -250.703125 Z M 134.203125 -17.703125 C 134.203125 -11.472656 132.804688 -6.960938 130.015625 -4.171875 C 127.234375 -1.390625 122.726562 0 116.5 0 L 44.234375 0 C 38.015625 0 33.507812 -1.390625 30.71875 -4.171875 C 27.9375 -6.960938 26.546875 -11.472656 26.546875 -17.703125 L 26.546875 -147.46875 C 26.546875 -157.300781 28.101562 -168.609375 31.21875 -181.390625 C 34.332031 -194.171875 39.164062 -209.082031 45.71875 -226.125 L 88.484375 -337.71875 C 90.453125 -343.289062 93.484375 -347.382812 97.578125 -350 C 101.671875 -352.625 106.992188 -353.9375 113.546875 -353.9375 L 245.78125 -353.9375 C 252.007812 -353.9375 257.171875 -352.625 261.265625 -350 C 265.367188 -347.382812 268.40625 -343.289062 270.375 -337.71875 L 313.140625 -226.125 C 319.691406 -209.082031 324.523438 -194.171875 327.640625 -181.390625 C 330.753906 -168.609375 332.3125 -157.300781 332.3125 -147.46875 L 332.3125 -17.703125 C 332.3125 -11.472656 330.914062 -6.960938 328.125 -4.171875 C 325.34375 -1.390625 320.835938 0 314.609375 0 L 240.375 0 C 233.820312 0 228.988281 -1.390625 225.875 -4.171875 C 222.757812 -6.960938 221.203125 -11.472656 221.203125 -17.703125 L 221.203125 -86.515625 L 134.203125 -86.515625 Z M 134.203125 -17.703125 "/>
+                    <path transform="translate(-187.749237 -14.370654)" d="M 125.359375 0 L 51.609375 0 C 45.390625 0 40.882812 -1.390625 38.09375 -4.171875 C 35.3125 -6.960938 33.921875 -11.472656 33.921875 -17.703125 L 33.921875 -336.234375 C 33.921875 -342.460938 35.3125 -346.96875 38.09375 -349.75 C 40.882812 -352.539062 45.390625 -353.9375 51.609375 -353.9375 L 102.734375 -353.9375 C 108.960938 -353.9375 114.289062 -352.953125 118.71875 -350.984375 C 123.144531 -349.015625 127.488281 -345.570312 131.75 -340.65625 L 227.109375 -231.53125 L 227.109375 -336.234375 C 227.109375 -342.460938 228.5 -346.96875 231.28125 -349.75 C 234.070312 -352.539062 238.582031 -353.9375 244.8125 -353.9375 L 318.546875 -353.9375 C 324.765625 -353.9375 329.265625 -352.539062 332.046875 -349.75 C 334.835938 -346.96875 336.234375 -342.460938 336.234375 -336.234375 L 336.234375 -17.703125 C 336.234375 -11.472656 334.835938 -6.960938 332.046875 -4.171875 C 329.265625 -1.390625 324.765625 0 318.546875 0 L 244.8125 0 C 238.582031 0 234.070312 -1.390625 231.28125 -4.171875 C 228.5 -6.960938 227.109375 -11.472656 227.109375 -17.703125 L 227.109375 -78.15625 L 143.046875 -179.921875 L 143.046875 -17.703125 C 143.046875 -11.472656 141.648438 -6.960938 138.859375 -4.171875 C 136.078125 -1.390625 131.578125 0 125.359375 0 Z M 125.359375 0 "/>
+                    <path transform="translate(142.918600 -14.370654)" d="M 217.28125 0 L 51.609375 0 C 45.390625 0 40.882812 -1.390625 38.09375 -4.171875 C 35.3125 -6.960938 33.921875 -11.472656 33.921875 -17.703125 L 33.921875 -336.234375 C 33.921875 -342.460938 35.3125 -346.96875 38.09375 -349.75 C 40.882812 -352.539062 45.390625 -353.9375 51.609375 -353.9375 L 217.28125 -353.9375 C 258.238281 -353.9375 288.628906 -345.742188 308.453125 -329.359375 C 328.285156 -312.972656 338.203125 -287.738281 338.203125 -253.65625 L 338.203125 -100.28125 C 338.203125 -66.195312 328.285156 -40.960938 308.453125 -24.578125 C 288.628906 -8.191406 258.238281 0 217.28125 0 Z M 145.5 -260.046875 L 145.5 -92.90625 L 204 -92.90625 C 211.863281 -92.90625 217.679688 -94.867188 221.453125 -98.796875 C 225.222656 -102.734375 227.109375 -108.800781 227.109375 -117 L 227.109375 -236.453125 C 227.109375 -244.640625 225.222656 -250.617188 221.453125 -254.390625 C 217.679688 -258.160156 211.863281 -260.046875 204 -260.046875 Z M 145.5 -260.046875 "/>
+                    <path transform="translate(-506.687621 368.816817)" d="M 145.015625 -265.453125 L 145.015625 -202.53125 L 181.890625 -202.53125 C 190.410156 -202.53125 196.144531 -204.738281 199.09375 -209.15625 C 202.039062 -213.582031 203.515625 -219.078125 203.515625 -225.640625 L 203.515625 -242.34375 C 203.515625 -248.894531 202.039062 -254.382812 199.09375 -258.8125 C 196.144531 -263.238281 190.410156 -265.453125 181.890625 -265.453125 Z M 127.3125 0 L 51.609375 0 C 45.390625 0 40.882812 -1.390625 38.09375 -4.171875 C 35.3125 -6.960938 33.921875 -11.472656 33.921875 -17.703125 L 33.921875 -336.234375 C 33.921875 -342.460938 35.3125 -346.96875 38.09375 -349.75 C 40.882812 -352.539062 45.390625 -353.9375 51.609375 -353.9375 L 215.3125 -353.9375 C 252.019531 -353.9375 277.335938 -346.316406 291.265625 -331.078125 C 305.191406 -315.835938 312.15625 -296.09375 312.15625 -271.84375 L 312.15625 -249.234375 C 312.15625 -235.460938 310.101562 -223.742188 306 -214.078125 C 301.90625 -204.410156 294.78125 -197.445312 284.625 -193.1875 C 302.320312 -191.21875 316.660156 -184.003906 327.640625 -171.546875 C 338.617188 -159.097656 344.109375 -142.550781 344.109375 -121.90625 L 344.109375 -17.703125 C 344.109375 -11.472656 342.710938 -6.960938 339.921875 -4.171875 C 337.140625 -1.390625 332.632812 0 326.40625 0 L 250.21875 0 C 243.988281 0 239.476562 -1.390625 236.6875 -4.171875 C 233.90625 -6.960938 232.515625 -11.472656 232.515625 -17.703125 L 232.515625 -92.90625 C 232.515625 -100.113281 231.117188 -105.4375 228.328125 -108.875 C 225.546875 -112.320312 220.71875 -114.046875 213.84375 -114.046875 L 145.015625 -114.046875 L 145.015625 -17.703125 C 145.015625 -11.472656 143.617188 -6.960938 140.828125 -4.171875 C 138.046875 -1.390625 133.539062 0 127.3125 0 Z M 127.3125 0 "/>
+                    <path transform="translate(-180.933334 368.816817)" d="M 279.703125 0 L 51.609375 0 C 45.390625 0 40.882812 -1.390625 38.09375 -4.171875 C 35.3125 -6.960938 33.921875 -11.472656 33.921875 -17.703125 L 33.921875 -336.234375 C 33.921875 -342.460938 35.3125 -346.96875 38.09375 -349.75 C 40.882812 -352.539062 45.390625 -353.9375 51.609375 -353.9375 L 279.703125 -353.9375 C 285.929688 -353.9375 290.4375 -352.539062 293.21875 -349.75 C 296.007812 -346.96875 297.40625 -342.460938 297.40625 -336.234375 L 297.40625 -278.71875 C 297.40625 -272.5 296.007812 -267.992188 293.21875 -265.203125 C 290.4375 -262.421875 285.929688 -261.03125 279.703125 -261.03125 L 144.03125 -261.03125 L 144.03125 -223.171875 L 239.890625 -223.171875 C 246.117188 -223.171875 250.625 -221.773438 253.40625 -218.984375 C 256.195312 -216.203125 257.59375 -211.703125 257.59375 -205.484375 L 257.59375 -152.875 C 257.59375 -146.65625 256.195312 -142.148438 253.40625 -139.359375 C 250.625 -136.578125 246.117188 -135.1875 239.890625 -135.1875 L 144.03125 -135.1875 L 144.03125 -92.90625 L 279.703125 -92.90625 C 285.929688 -92.90625 290.4375 -91.507812 293.21875 -88.71875 C 296.007812 -85.9375 297.40625 -81.4375 297.40625 -75.21875 L 297.40625 -17.703125 C 297.40625 -11.472656 296.007812 -6.960938 293.21875 -4.171875 C 290.4375 -1.390625 285.929688 0 279.703125 0 Z M 279.703125 0 "/>
+                    <path transform="translate(101.087239 368.816817)" d="M 288.0625 -353.9375 L 361.3125 -353.9375 C 367.539062 -353.9375 372.046875 -352.539062 374.828125 -349.75 C 377.609375 -346.96875 379 -342.460938 379 -336.234375 L 379 -145.5 C 379 -135.019531 378.585938 -125.269531 377.765625 -116.25 C 376.953125 -107.238281 374.414062 -96.671875 370.15625 -84.546875 L 345.578125 -17.703125 C 343.941406 -12.785156 341.566406 -8.601562 338.453125 -5.15625 C 335.335938 -1.71875 331.160156 0 325.921875 0 L 260.53125 0 C 255.289062 0 250.539062 -1.144531 246.28125 -3.4375 C 242.019531 -5.726562 239.234375 -9.5 237.921875 -14.75 L 215.3125 -94.875 C 214.332031 -98.15625 213.101562 -100.367188 211.625 -101.515625 C 210.144531 -102.660156 208.425781 -103.234375 206.46875 -103.234375 L 202.03125 -103.234375 C 200.070312 -103.234375 198.351562 -102.660156 196.875 -101.515625 C 195.40625 -100.367188 194.175781 -98.15625 193.1875 -94.875 L 170.09375 -14.75 C 168.78125 -9.832031 166.320312 -6.144531 162.71875 -3.6875 C 159.113281 -1.226562 154.6875 0 149.4375 0 L 84.546875 0 C 79.304688 0 74.800781 -1.632812 71.03125 -4.90625 C 67.257812 -8.1875 64.554688 -12.453125 62.921875 -17.703125 L 38.34375 -85.53125 C 34.082031 -97.65625 31.539062 -108.222656 30.71875 -117.234375 C 29.90625 -126.253906 29.5 -136.003906 29.5 -146.484375 L 29.5 -336.234375 C 29.5 -342.460938 30.890625 -346.96875 33.671875 -349.75 C 36.453125 -352.539062 40.957031 -353.9375 47.1875 -353.9375 L 122.890625 -353.9375 C 129.117188 -353.9375 133.625 -352.539062 136.40625 -349.75 C 139.195312 -346.96875 140.59375 -342.460938 140.59375 -336.234375 L 140.59375 -155.34375 L 169.109375 -217.28125 C 171.722656 -222.851562 175.160156 -226.785156 179.421875 -229.078125 C 183.679688 -231.367188 188.925781 -232.515625 195.15625 -232.515625 L 215.796875 -232.515625 C 222.023438 -232.515625 227.269531 -231.367188 231.53125 -229.078125 C 235.789062 -226.785156 239.234375 -222.851562 241.859375 -217.28125 L 270.375 -155.34375 L 270.375 -336.234375 C 270.375 -342.460938 271.765625 -346.96875 274.546875 -349.75 C 277.328125 -352.539062 281.832031 -353.9375 288.0625 -353.9375 Z M 288.0625 -353.9375 "/>
+                </clipPath>
+            </svg>
+            <div class="tool-reveal" id="tool-card">
+                <ul class="tool-list">
+                    <li><img src="../../icons/toolbox/brand/python.svg" alt="Python" aria-hidden="true">Python</li>
+                    <li><img src="../../icons/toolbox/brand/vs-code.svg" alt="Visual Studio Code" aria-hidden="true">VS Code</li>
+                    <li><img src="../../icons/toolbox/brand/github.svg" alt="GitHub" aria-hidden="true">GitHub</li>
+                    <li><img src="../../icons/toolbox/brand/android-studio.svg" alt="Android Studio" aria-hidden="true">Android Studio</li>
+                    <li><img src="../../icons/toolbox/brand/microchip-studio.svg" alt="Microchip Studio" aria-hidden="true">Microchip Studio</li>
+                    <li><img src="../../icons/toolbox/brand/figma.svg" alt="Figma" aria-hidden="true">Figma</li>
+                    <li><img class="adobe" src="../../icons/toolbox/brand/illustrator.svg" alt="Adobe Illustrator" aria-hidden="true">Adobe Illustrator</li>
+                    <li><img class="adobe" src="../../icons/toolbox/brand/photoshop.svg" alt="Adobe Photoshop" aria-hidden="true">Adobe Photoshop</li>
+                    <li>
+                        <span class="agent-icons">
+                            <img src="../../icons/toolbox/brand/claude.svg" alt="Claude" aria-hidden="true">
+                            <img src="../../icons/toolbox/brand/codex-mark.svg" alt="OpenAI Codex" aria-hidden="true">
+                        </span>
+                        <span>Agentic Programming <small>Claude &amp; ChatGPT Codex</small></span>
+                    </li>
+                    <li><img src="../../icons/toolbox/full-stack.svg" alt="Full-stack development" aria-hidden="true">Full Stack Development</li>
+                </ul>
+                <button class="tool-toggle" type="button" aria-label="Show original tool colours" aria-pressed="false" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown" hidden></button>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact">
+        <div class="section-intro">
+            <h2 class="art connect-logo">
+                <img src="../../icons/branding/connect-wordmark.svg" alt="Connect">
+            </h2>
+            <p>catchup?</p>
+        </div>
+        <div class="contact-card">
+            <dl class="contact-details">
+                <div>
+                    <dt>Email</dt>
+                    <dd><a href="mailto:lijiaandrewchang@gmail.com" data-hover="email me!">lijiaandrewchang@gmail.com</a></dd>
+                </div>
+                <div>
+                    <dt>Phone</dt>
+                    <dd><a href="tel:+64284159341" data-hover="give me a ring!">+64 28 415 9341</a></dd>
+                </div>
+                <div>
+                    <dt>Social profiles</dt>
+                    <dd class="socials">
+                        <a class="art linkedin" href="https://www.linkedin.com/in/andrew-chang-514061355/" target="_blank" rel="noopener"><img src="../../icons/social/linkedin.svg" alt="LinkedIn"></a>
+                        <a class="art github" href="https://github.com/DrewAndC" target="_blank" rel="noopener"><img src="../../icons/social/github-mark.svg" alt="GitHub"></a>
+                        <a class="art facebook" href="https://www.facebook.com/Andrrww/" target="_blank" rel="noopener"><img src="../../icons/social/facebook.svg" alt="Facebook"></a>
+                    </dd>
+                </div>
+            </dl>
+        </div>
+
+        <p class="site-credits">
+            Started in <a href="https://www.notion.com/" target="_blank" rel="noopener" data-hover="where it started!">Notion</a>.
+            Designed in <a href="https://www.figma.com/" target="_blank" rel="noopener" data-hover="the design desk!">Figma</a>
+            inspired by personal aesthetics.
+            Built in <a href="https://code.visualstudio.com/" target="_blank" rel="noopener" data-hover="my code editor!">VS Code</a>
+            with <a href="https://openai.com/codex/" target="_blank" rel="noopener" data-hover="my coding partner!">Codex</a>.
+            Hosted on <a href="https://pages.github.com/" target="_blank" rel="noopener" data-hover="home sweet home!">GitHub Pages</a>.
+            Typeface in <a href="https://github.com/intel/intel-one-mono" target="_blank" rel="noopener" data-hover="meet the typeface!">Intel One Mono</a>.
+        </p>
+    </footer>
+    <span class="cursor-label" aria-hidden="true" hidden></span>
+</body>
+</html>

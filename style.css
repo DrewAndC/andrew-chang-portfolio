@@ -416,7 +416,8 @@ s {
     color: white;
 }
 
-.tool-prompt:is(:hover, :focus-visible) {
+.tool-prompt:not(.touch-input):is(:hover, :focus-visible),
+.tool-prompt.tap-feedback {
     background: var(--cream);
     color: var(--accent);
     text-decoration: line-through;
@@ -669,25 +670,32 @@ dd {
     --crop-y: -43.7%;
 }
 
-.linkedin {
-    width: 56.43px;
-    aspect-ratio: 824 / 702;
-    --crop-width: 824;
-    --crop-x: -29.4%;
-    --crop-y: -32.45%;
+.socials .art:not(.image-fallback) {
+    width: 50px;
+    height: 50px;
+    flex: none;
 }
 
-.github {
-    width: 50px;
-    aspect-ratio: 720 / 704;
-    --crop-width: 720;
-    --crop-x: -32%;
-    --crop-y: -32.4%;
+/* Align the LinkedIn square with the other marks and let the ® sit in the gap. */
+.linkedin {
+    --crop-width: 694;
+    --crop-x: -29.5%;
+    --crop-y: -32.5%;
+    overflow: visible;
+}
+
+.linkedin img {
+    clip-path: inset(32% 29%);
+}
+
+.github img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transform: none;
 }
 
 .facebook {
-    width: 50px;
-    aspect-ratio: 1;
     --crop-width: 706;
     --crop-x: -32.35%;
     --crop-y: -32.35%;

@@ -209,7 +209,17 @@ function setupToolbox(card) {
         }, delay);
     }
 
+    // A touchscreen can keep :hover active until the next tap.
+    let feedbackTimer;
+    promptButton.addEventListener("pointerenter", (event) => {
+        promptButton.classList.toggle("touch-input", isTouch(event));
+    });
     promptButton.addEventListener("click", () => {
+        if (promptButton.classList.contains("touch-input")) {
+            clearTimeout(feedbackTimer);
+            promptButton.classList.add("tap-feedback");
+            feedbackTimer = setTimeout(() => promptButton.classList.remove("tap-feedback"), 1000);
+        }
         const button = promptButton.getBoundingClientRect();
         revealAt(button.left + button.width / 2, card.getBoundingClientRect().top);
     });
