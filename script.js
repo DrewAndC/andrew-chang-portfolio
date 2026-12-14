@@ -14,6 +14,7 @@ function showImageFallback(image) {
 
 // Initialise the colour layers before attaching image fallbacks to all copies.
 setupToolbox(document.querySelector(".tool-reveal"));
+if (document.body.classList.contains("portfolio")) setupPressFeedback();
 
 document.querySelectorAll("img").forEach((image) => {
     if (image.complete) {
@@ -24,10 +25,12 @@ document.querySelectorAll("img").forEach((image) => {
 });
 
 document.addEventListener("click", (event) => {
+    // [section-NAVIGATION, section 1]
     if (!menu.contains(event.target) || event.target.closest("a")) {
         menu.open = false;
     }
 
+    // [section-PROJECTS, section 3]
     // The summary toggles natively. Keep repository links independent.
     const card = event.target.closest(".project-card");
     if (card && !event.target.closest("summary, a")) {
@@ -41,6 +44,67 @@ document.addEventListener("keydown", (event) => {
         menu.querySelector("summary").focus();
     }
 });
+
+function setupPressFeedback() {
+    let pressed;
+    let started;
+    let releaseTimer;
+
+    function cancelPress() {
+        clearTimeout(releaseTimer);
+        pressed?.classList.remove("pressing");
+        pressed = null;
+    }
+
+    function press(target) {
+        // The closest control lets links inside an open card bounce independently.
+        const control = target.closest("a, button, .navigation summary, .project-card");
+        if (!control) return;
+        cancelPress();
+        pressed = control.closest(".tool-reveal, .projects-logo") || control;
+        started = performance.now();
+        pressed.classList.remove("rebounding");
+        pressed.classList.add("pressing");
+    }
+
+    function release() {
+        if (!pressed) return;
+        // Finish the downstroke even on a quick tap.
+        clearTimeout(releaseTimer);
+        releaseTimer = setTimeout(() => {
+            if (pressed.closest(".navigation:not([open]) .menu")) {
+                pressed.classList.remove("pressing");
+            } else {
+                pressed.classList.replace("pressing", "rebounding");
+            }
+            pressed = null;
+        }, Math.max(0, 85 - (performance.now() - started)));
+    }
+
+    document.addEventListener("pointerdown", (event) => {
+        if (event.isPrimary && event.button === 0) press(event.target);
+    });
+    document.addEventListener("pointerup", (event) => {
+        if (event.isPrimary && event.button === 0) release();
+    });
+    document.addEventListener("pointercancel", cancelPress);
+    window.addEventListener("blur", cancelPress);
+    document.addEventListener("keydown", (event) => {
+        if (event.repeat || event.altKey || event.metaKey || event.ctrlKey) return;
+        if (event.key === "Enter" || (event.key === " " && event.target.matches("summary, button"))) {
+            press(event.target);
+        }
+    });
+    document.addEventListener("keyup", (event) => {
+        if (event.key === "Enter" || event.key === " ") release();
+    });
+
+    function finishBounce(event) {
+        if (event.animationName === "rebound") event.target.classList.remove("rebounding");
+    }
+    document.addEventListener("animationend", finishBounce);
+    document.addEventListener("animationcancel", finishBounce);
+}
 
 function hoverText(target) {
     const link = target.closest("a");
@@ -91,6 +155,7 @@ document.documentElement.addEventListener("pointerleave", hideLabel);
 window.addEventListener("scroll", hideLabel);
 window.addEventListener("blur", hideLabel);
 
+// [section-TOOLBOX, section 4]
 function setupToolbox(card) {
     if (!card || !card.animate) return;
     const toggle = card.querySelector(".tool-toggle");
@@ -119,8 +184,6 @@ function setupToolbox(card) {
     let x, y;
     let inverted = false;
     let spread;
-    let holding = false;
-    let releaseTimer;
 
     function showAt(clientX, clientY) {
         x = clientX;
@@ -141,12 +204,6 @@ function setupToolbox(card) {
         cancelAnimationFrame(frame);
         frame = 0;
         card.classList.remove("is-active");
-        if (holding) {
-            clearTimeout(releaseTimer);
-            holding = false;
-            spread.cancel();
-            setFront(inverted);
-        }
     }
 
     window.addEventListener("resize", hide);
@@ -164,24 +221,13 @@ function setupToolbox(card) {
         showAt(event.clientX, event.clientY);
     }
 
-    function setFront(useInverse) {
-        normal.classList.toggle("is-front", !useInverse);
-        inverse.classList.toggle("is-front", useInverse);
-    }
-
-    function revealAt(clientX, clientY, temporary = false) {
-        if (temporary || holding) hide();
+    function revealAt(clientX, clientY) {
         spread?.cancel();
-        if (temporary) {
-            if (inverted) return;
-            holding = true;
-        } else {
-            inverted = !inverted;
-            toggle.setAttribute("aria-pressed", String(inverted));
-            promptButton.setAttribute("aria-pressed", String(inverted));
-        }
-        const useInverse = temporary || inverted;
-        setFront(useInverse);
+        inverted = !inverted;
+        toggle.setAttribute("aria-pressed", String(inverted));
+        promptButton.setAttribute("aria-pressed", String(inverted));
+        normal.classList.toggle("is-front", !inverted);
+        inverse.classList.toggle("is-front", inverted);
 
         const bounds = card.getBoundingClientRect();
         const left = clientX - bounds.left;
@@ -189,24 +235,13 @@ function setupToolbox(card) {
         const origin = " at " + left + "px " + top + "px)";
         const reach = Math.hypot(Math.max(left, bounds.width - left),
             Math.max(top, bounds.height - top));
-        spread = (useInverse ? inverse : normal).animate([
+        spread = (inverted ? inverse : normal).animate([
             { clipPath: "circle(0px" + origin },
             { clipPath: "circle(" + Math.ceil(reach) + "px" + origin }
         ], {
             duration: reducedMotion.matches ? 320 : 1120,
-            easing: "cubic-bezier(.35, .1, .25, 1)",
-            fill: temporary ? "both" : "none"
+            easing: "cubic-bezier(.35, .1, .25, 1)"
         });
-    }
-
-    function release(event) {
-        if (!event.isPrimary || !holding) return;
-        // Keep even a quick tap visible before the circle recedes.
-        const delay = Math.max(0, 220 - spread.currentTime);
-        releaseTimer = setTimeout(() => {
-            spread.reverse();
-            spread.onfinish = hide;
-        }, delay);
     }
 
     // A touchscreen can keep :hover active until the next tap.
@@ -224,14 +259,16 @@ function setupToolbox(card) {
         revealAt(button.left + button.width / 2, card.getBoundingClientRect().top);
     });
 
+    // Wait for a native click on touch so scrolling across the card won't toggle it.
+    let touchPress = false;
     toggle.addEventListener("pointerenter", track);
     toggle.addEventListener("pointerdown", (event) => {
-        if (event.isPrimary && event.button === 0) {
-            revealAt(event.clientX, event.clientY, isTouch(event));
-        }
+        if (!event.isPrimary || event.button !== 0) return;
+        touchPress = isTouch(event);
+        if (touchPress) hide();
+        else revealAt(event.clientX, event.clientY);
     });
     toggle.addEventListener("pointermove", track);
-    toggle.addEventListener("pointerup", release);
     toggle.addEventListener("pointerleave", (event) => {
         if (!isTouch(event)) hide();
     });
@@ -248,9 +285,11 @@ function setupToolbox(card) {
     toggle.addEventListener("focus", () => {
         if (toggle.matches(":focus-visible")) highlightTool();
     });
-    // Pointer presses start immediately. Native button activation handles the keyboard.
     toggle.addEventListener("click", (event) => {
-        if (event.detail !== 0 || event.pointerType) return;
+        if (event.detail !== 0 || event.pointerType) {
+            if (touchPress) revealAt(event.clientX, event.clientY);
+            return;
+        }
         if (!card.classList.contains("is-active")) highlightTool();
         revealAt(x, y);
     });

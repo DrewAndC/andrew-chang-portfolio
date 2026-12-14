@@ -30,11 +30,32 @@ body {
     overflow-wrap: anywhere;
 }
 
-h1, h2, h3, p, ul, dl, dd {
+.portfolio {
+    isolation: isolate;
+}
+
+/* Crop the transparent artboard around the stacked AND/REW mark. */
+.portfolio::before {
+    content: "";
+    position: fixed;
+    z-index: -1;
+    pointer-events: none;
+    right: clamp(12px, 1.6vw, 28px);
+    bottom: max(clamp(12px, 1.6vw, 28px), env(safe-area-inset-bottom));
+    width: min(clamp(190px, 30vw, 500px), 50vw, 56vh);
+    aspect-ratio: 968 / 744;
+    background: var(--accent);
+    --logo-mask: url("DREW (Logo) svg updated/logo_secondary.svg") 49.7% 48.3% / 155% auto no-repeat;
+    -webkit-mask: var(--logo-mask);
+    mask: var(--logo-mask);
+    opacity: 0.16;
+}
+
+h1, h2, p, ul, dl, dd {
     margin: 0;
 }
 
-h1, h2, h3 {
+h1, h2 {
     font-size: var(--heading-size);
     line-height: 1.375;
 }
@@ -58,6 +79,60 @@ a {
     opacity: 0.75;
 }
 
+/* Give inline links a box to scale on press. */
+:is(.contact-details, .site-credits, .project-info p) a:not(.art) {
+    display: inline-block;
+    max-width: 100%;
+}
+
+.pressing, .rebounding {
+    --down: .94;
+    --over: 1.024;
+    --settle: .993;
+}
+
+:where(.project-card, .tool-reveal, .projects-logo):is(.pressing, .rebounding) {
+    --down: .967;
+    --over: 1.013;
+    --settle: .996;
+}
+
+.pressing {
+    scale: var(--down);
+    transition: scale 85ms ease-out;
+}
+
+/* Preserve the hit area when pressing near a card edge. */
+.project-card.pressing::before {
+    content: "";
+    position: absolute;
+    inset: -1.8%;
+    z-index: -1;
+    border-radius: inherit;
+}
+
+.rebounding {
+    animation: rebound 380ms ease-in-out;
+}
+
+@keyframes rebound {
+    0%   { scale: var(--down); animation-timing-function: cubic-bezier(.25,.75,.3,1); }
+    42%  { scale: var(--over); }
+    72%  { scale: var(--settle); }
+    100% { scale: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pressing, .rebounding {
+        --down: .985;
+        --over: 1.004;
+        --settle: 1;
+    }
+
+    .rebounding { animation-duration: 180ms; }
+}
+
+/* [section-NAVIGATION, section 1] */
 .site-header {
     --bar-height: 60px;
     position: sticky;
@@ -178,6 +253,7 @@ main > section + section, footer {
     margin-top: var(--section-gap);
 }
 
+/* [section-ABOUT, section 2] */
 .about {
     display: grid;
     grid-template-columns: 1fr 25.6%;
@@ -232,19 +308,37 @@ s {
     white-space: nowrap;
 }
 
+/* [section-PROJECTS, section 3] */
 .project-grid {
     display: grid;
-    grid-template-columns: 490fr 100fr 338fr 428fr;
-    grid-template-areas:
-        "pc     forecast forecast energy"
-        "routes routes   church   church";
+    isolation: isolate;
+    /* Each track is one percent of the available width. */
+    grid-template-columns: repeat(100, minmax(0, 1fr));
+    --side-lap: 32px;
+    --row-lap: 40px;
+    padding-block: 10px 16px;
+}
+
+.project-grid:has([open]) {
+    --side-lap: 38px;
 }
 
 .project-card {
     --inset: clamp(16px, 1.7vw, 24px);
+    position: relative;
     cursor: pointer;
     border-bottom-right-radius: var(--card-corner);
     min-width: 0;
+    /* Only the coloured edges extend beneath neighbouring cards. */
+    padding-right: var(--right, 0px);
+    margin-right: calc(-1 * var(--right, 0px));
+    padding-bottom: var(--bottom, 0px);
+    margin-bottom: calc(-1 * var(--bottom, 0px));
+}
+
+@media (min-width: 901px) {
+    .project-card:is(.pc, .forecast, .routes) { --right: var(--side-lap); }
+    .project-card:is(.pc, .forecast, .energy) { --bottom: var(--row-lap); }
 }
 
 .project-card summary {
@@ -268,30 +362,57 @@ s {
 }
 
 .project-card.pc {
-    grid-area: pc;
+    grid-column: 1 / 32;
+    margin-top: 12px;
+    rotate: -2deg;
     background: var(--ink);
     color: var(--cream);
 }
 
 .project-card.forecast {
-    grid-area: forecast;
+    grid-column: 32 / 72;
+    rotate: 1.6deg;
     background: var(--cream);
 }
 
 .project-card.energy {
-    grid-area: energy;
+    grid-column: 72 / 101;
+    margin-top: 24px;
+    rotate: -1.4deg;
     background: var(--accent);
     color: var(--cream);
 }
 
 .project-card.routes {
-    grid-area: routes;
+    grid-column: 4 / 55;
+    rotate: 1.2deg;
     background: #b2bbc7;
 }
 
 .project-card.church {
-    grid-area: church;
+    grid-column: 55 / 99;
+    margin-top: 8px;
+    rotate: -1.8deg;
     background: #f1b7b5;
+}
+
+@media (min-width: 681px) {
+    .project-card.forecast summary { min-height: clamp(174px, 16.5vw, 228px); }
+    .project-card.routes summary { min-height: clamp(142px, 13.5vw, 190px); }
+}
+
+@supports (interpolate-size: allow-keywords) {
+    @media (prefers-reduced-motion: no-preference) {
+        .project-card::details-content {
+            interpolate-size: allow-keywords;
+            height: 0;
+            overflow: clip;
+            transition: height 300ms cubic-bezier(.22,.68,.25,1),
+                        content-visibility 300ms allow-discrete;
+        }
+
+        .project-card[open]::details-content { height: auto; }
+    }
 }
 
 .youth-title {
@@ -392,6 +513,7 @@ s {
     max-width: calc(100vw - 32px);
 }
 
+/* [section-TOOLBOX, section 4] */
 .tool-actions {
     display: flex;
     align-items: center;
@@ -555,6 +677,7 @@ s {
     .logo-layer { transition: opacity 150ms ease-out; }
 }
 
+/* [section-FOOTER, section 6] */
 footer {
     padding-bottom: 65px;
 }
@@ -571,6 +694,7 @@ footer {
     font-weight: bold;
 }
 
+/* [section-CONNECT, section 5] */
 .contact-card {
     background: var(--cream);
     border-bottom-right-radius: var(--card-corner);
@@ -654,6 +778,16 @@ dd {
     --crop-y: -43.7%;
 }
 
+.projects-logo:not(.image-fallback) {
+    position: relative;
+}
+
+.projects-logo:not(.image-fallback) a {
+    position: absolute;
+    inset: 0;
+    overflow: clip;
+}
+
 .toolbox-logo {
     width: 290px;
     aspect-ratio: 1384 / 238;
@@ -722,6 +856,15 @@ dd {
     }
 }
 
+@media (min-width: 681px) and (max-width: 900px) {
+    .project-card.pc       { grid-column: 1 / 44; }
+    .project-card.forecast { grid-column: 44 / 101; }
+    .project-card.energy   { grid-column: 3 / 44; margin-top: 8px; }
+    .project-card.routes   { grid-column: 44 / 98; }
+    .project-card.church   { grid-column: 9 / 87; margin-top: 4px; }
+    .project-card:is(.pc, .energy) { --right: var(--side-lap); }
+}
+
 @media (max-width: 900px) {
     :root {
         --section-gap: 40px;
@@ -735,12 +878,8 @@ dd {
         margin-top: 30px;
     }
 
-    .project-grid {
-        grid-template-columns: 1fr 1fr;
-        grid-template-areas:
-            "pc     forecast"
-            "energy routes"
-            "church church";
+    .project-card:not(:last-child) {
+        --bottom: var(--row-lap);
     }
 
     footer {
@@ -809,10 +948,13 @@ dd {
         font-size: 0.875rem;
     }
 
-    .project-grid {
-        grid-template-columns: 1fr;
-        grid-template-areas: "pc" "forecast" "energy" "routes" "church";
-    }
+    .project-grid { --row-lap: 36px; }
+    .project-grid .project-card { margin-top: 0; }
+    .project-card.pc       { grid-column: 1 / 85; }
+    .project-card.forecast { grid-column: 8 / 101; }
+    .project-card.energy   { grid-column: 3 / 83; }
+    .project-card.routes   { grid-column: 5 / 101; }
+    .project-card.church   { grid-column: 1 / 92; }
 
     .project-card summary {
         min-height: 132px;

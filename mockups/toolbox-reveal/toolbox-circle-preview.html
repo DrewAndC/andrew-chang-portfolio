@@ -88,10 +88,6 @@
             filter: none;
         }
 
-        .reveal-card .tool-list li::before {
-            content: none;
-        }
-
         .is-active::before, .is-active .tool-list {
             --reveal-radius: clamp(98px, 15.5cqw, 190px);
         }
@@ -109,7 +105,8 @@
 </head>
 <body>
     <main>
-        <section class="toolbox" id="toolbox" aria-labelledby="toolbox-heading">
+        <!-- [section-TOOLBOX, section 1] -->
+        <section id="toolbox" aria-labelledby="toolbox-heading">
             <div class="section-intro">
                 <h2 class="art toolbox-logo" id="toolbox-heading">
                     <img src="../../icons/branding/toolbox-wordmark.svg" alt="Toolbox">
