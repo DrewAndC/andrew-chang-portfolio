@@ -163,46 +163,60 @@ window.addEventListener("blur", hideLabel);
 
 // [section-TOOLBOX, section 4]
 function setupToolbox(card) {
-    if (!card || !card.animate) return;
+    if (!card) return;
     const toggle = card.querySelector(".tool-toggle");
     const promptButton = document.querySelector(".tool-prompt");
+    // Keep one accessible list and reveal the other palette through the logo.
+    const letters = document.querySelector("#letters");
     const tools = card.querySelector(".tool-list");
-    const mark = document.getElementById("andrew-mark");
+    const white = tools.cloneNode(true);
+    white.classList.add("full-colour");
+    white.setAttribute("aria-hidden", "true");
+    card.append(white);
+    tools.classList.add("front");
+    toggle.hidden = promptButton.hidden = false;
 
-    // Both palettes share the same moving logo, with opposite colours inside it.
-    const normal = document.createElement("div");
-    normal.className = "tool-palette is-front";
-    const logo = tools.cloneNode(true);
-    logo.classList.add("logo-layer", "full-colour");
-    logo.setAttribute("aria-hidden", "true");
-    normal.append(tools, logo);
-
-    const inverse = normal.cloneNode(true);
-    inverse.className = "tool-palette inverse";
-    inverse.setAttribute("aria-hidden", "true");
-    inverse.firstElementChild.classList.add("full-colour");
-    inverse.lastElementChild.classList.remove("full-colour");
-    card.prepend(normal, inverse);
-    toggle.hidden = false;
-    promptButton.hidden = false;
-
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    const holdMs = 320;
+    const ease = t => t * t * (3 - 2 * t);
+    const clamp = t => Math.min(1, Math.max(0, t));
+    const mix = (a, b, t) => a + (b - a) * t;
+    let front = tools;
+    let incoming = white;
     let frame = 0;
-    let x, y;
-    let inverted = false;
-    let spread;
+    let x, y, animation;
+
+    function stamp(x, y, width, stroke) {
+        letters.setAttribute("transform", `translate(${x} ${y}) scale(${width / 963})`);
+        letters.setAttribute("stroke-width", stroke);
+    }
+
+    function stampWidth(box) {
+        return Math.min(310, Math.max(160, box.width * .26), box.width * .62);
+    }
+
+    // The press animation scales the card, but the mask uses unscaled pixels.
+    function cardPosition(clientX, clientY) {
+        const box = card.getBoundingClientRect();
+        const width = card.clientWidth;
+        const height = card.clientHeight;
+        return {
+            width, height,
+            x: clientX == null ? width / 2 : (clientX - box.left) * width / box.width,
+            y: clientY == null ? height / 2 : (clientY - box.top) * height / box.height
+        };
+    }
 
     function showAt(clientX, clientY) {
         x = clientX;
         y = clientY;
-        if (frame) return;
+        if (frame || animation) return;
         frame = requestAnimationFrame(() => {
             frame = 0;
-            const bounds = card.getBoundingClientRect();
-            // Fit the original 963 × 738 mark to the current grid.
-            const width = Math.min(320, Math.max(172, bounds.width * 0.26), bounds.width * 0.62);
-            mark.setAttribute("transform", "translate(" + (x - bounds.left) + " " +
-                (y - bounds.top) + ") scale(" + width / 963 + ")");
-            if (!card.classList.contains("is-active")) card.classList.add("is-active");
+            const point = cardPosition(x, y);
+            stamp(point.x, point.y, stampWidth(point), 0);
+            incoming.classList.add("filling");
+            card.classList.add("is-active");
         });
     }
 
@@ -210,13 +224,70 @@ function setupToolbox(card) {
         cancelAnimationFrame(frame);
         frame = 0;
         card.classList.remove("is-active");
+        if (!animation) incoming.classList.remove("filling");
+    }
+
+    function finish() {
+        if (animation.forward) {
+            front.classList.remove("front");
+            incoming.classList.add("front");
+            [front, incoming] = [incoming, front];
+        }
+        front.classList.remove("filling");
+        incoming.classList.remove("filling");
+        animation = null;
+    }
+
+    function draw(now) {
+        const a = animation;
+        if (now < a.last) {
+            if (a.forward) requestAnimationFrame(draw);
+            else finish();
+            return;
+        }
+        const delta = (now - a.last) / a.duration;
+        a.last = now;
+        a.progress = clamp(a.progress + (a.forward ? delta : -delta));
+        const t = a.progress;
+
+        // Accelerate out of the pause. Keep the letters distinct until the final rush.
+        const zoom = t * t * t;
+        const centre = ease(t * t);
+        const stroke = 300 * ease(clamp((t - .65) / .35));
+        stamp(mix(a.x, a.w / 2, centre), mix(a.y, a.h / 2, centre),
+            mix(a.start, a.cover, zoom), stroke);
+
+        if (t === (a.forward ? 1 : 0)) finish();
+        else requestAnimationFrame(draw);
+    }
+
+    function revealAt(clientX, clientY) {
+        const showWhite = toggle.getAttribute("aria-pressed") !== "true";
+        for (const button of [toggle, promptButton]) button.setAttribute("aria-pressed", showWhite);
+        if (animation) {
+            animation.forward = !animation.forward;
+            return;
+        }
+
+        hide();
+        const point = cardPosition(clientX, clientY);
+        const { width: w, height: h } = point;
+        const start = stampWidth(point);
+        animation = {
+            w, h, x: point.x, y: point.y,
+            start, cover: Math.max(w, h * 963 / 738) * 1.12,
+            progress: 0, forward: true, last: performance.now() + holdMs,
+            duration: reduced.matches ? 390 : 650
+        };
+        stamp(animation.x, animation.y, start, 0);
+        incoming.classList.add("filling");
+        requestAnimationFrame(draw);
     }
 
     window.addEventListener("resize", hide);
     window.addEventListener("scroll", hide, { passive: true });
 
     const noHover = window.matchMedia("(hover: none)");
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     function isTouch(event) {
         return event.pointerType === "touch" || (event.pointerType !== "mouse" && noHover.matches);
@@ -225,29 +296,6 @@ function setupToolbox(card) {
     function track(event) {
         if (!event.isPrimary || isTouch(event)) return;
         showAt(event.clientX, event.clientY);
-    }
-
-    function revealAt(clientX, clientY) {
-        spread?.cancel();
-        inverted = !inverted;
-        toggle.setAttribute("aria-pressed", String(inverted));
-        promptButton.setAttribute("aria-pressed", String(inverted));
-        normal.classList.toggle("is-front", !inverted);
-        inverse.classList.toggle("is-front", inverted);
-
-        const bounds = card.getBoundingClientRect();
-        const left = clientX - bounds.left;
-        const top = clientY - bounds.top;
-        const origin = " at " + left + "px " + top + "px)";
-        const reach = Math.hypot(Math.max(left, bounds.width - left),
-            Math.max(top, bounds.height - top));
-        spread = (inverted ? inverse : normal).animate([
-            { clipPath: "circle(0px" + origin },
-            { clipPath: "circle(" + Math.ceil(reach) + "px" + origin }
-        ], {
-            duration: reducedMotion.matches ? 320 : 1120,
-            easing: "cubic-bezier(.35, .1, .25, 1)"
-        });
     }
 
     // A touchscreen can keep :hover active until the next tap.
@@ -261,8 +309,7 @@ function setupToolbox(card) {
             promptButton.classList.add("tap-feedback");
             feedbackTimer = setTimeout(() => promptButton.classList.remove("tap-feedback"), 1000);
         }
-        const button = promptButton.getBoundingClientRect();
-        revealAt(button.left + button.width / 2, card.getBoundingClientRect().top);
+        revealAt();
     });
 
     // Wait for a native click on touch so scrolling across the card won't toggle it.
