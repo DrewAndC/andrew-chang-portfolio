@@ -120,13 +120,20 @@ function hoverText(target) {
 }
 
 let pointer;
+let labelFrame;
 
 function hideLabel() {
     pointer = null;
-    label.hidden = true;
+    if (!label.hidden) label.hidden = true;
+}
+
+// Use the latest pointer position once per frame, even on high-polling mice.
+function queueLabel() {
+    if (pointer && !labelFrame) labelFrame = requestAnimationFrame(updateLabel);
 }
 
 function updateLabel() {
+    labelFrame = null;
     if (!pointer) return;
     const { x, y } = pointer;
     const target = document.elementFromPoint(x, y);
@@ -134,23 +141,22 @@ function updateLabel() {
     if (!text) return hideLabel();
 
     if (label.textContent !== text) label.textContent = text;
-    label.hidden = false;
-    const left = x + 20 + label.offsetWidth < document.documentElement.clientWidth
-        ? x + 20 : x - label.offsetWidth - 20;
-    const top = y + 20 + label.offsetHeight < window.innerHeight
-        ? y + 20 : y - label.offsetHeight - 20;
-    label.style.left = Math.max(8, left) + "px";
-    label.style.top = Math.max(8, top) + "px";
+    if (label.hidden) label.hidden = false;
+    const width = label.offsetWidth;
+    const height = label.offsetHeight;
+    const left = x + 20 + width < document.documentElement.clientWidth ? x + 20 : x - width - 20;
+    const top = y + 20 + height < window.innerHeight ? y + 20 : y - height - 20;
+    label.style.transform = `translate3d(${Math.max(8, left)}px, ${Math.max(8, top)}px, 0)`;
 }
 
 document.addEventListener("pointermove", (event) => {
-    if (event.pointerType !== "mouse") return hideLabel();
+    if (event.pointerType !== "mouse" || event.target.matches(".tool-toggle")) return hideLabel();
     pointer = { x: event.clientX, y: event.clientY };
-    updateLabel();
+    queueLabel();
 });
 
 // Refresh the label even when the pointer stays still after a click.
-document.addEventListener("toggle", updateLabel, true);
+document.addEventListener("toggle", queueLabel, true);
 document.documentElement.addEventListener("pointerleave", hideLabel);
 window.addEventListener("scroll", hideLabel);
 window.addEventListener("blur", hideLabel);
@@ -196,7 +202,7 @@ function setupToolbox(card) {
             const width = Math.min(320, Math.max(172, bounds.width * 0.26), bounds.width * 0.62);
             mark.setAttribute("transform", "translate(" + (x - bounds.left) + " " +
                 (y - bounds.top) + ") scale(" + width / 963 + ")");
-            card.classList.add("is-active");
+            if (!card.classList.contains("is-active")) card.classList.add("is-active");
         });
     }
 

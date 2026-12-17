@@ -172,6 +172,8 @@ a {
 }
 
 .navigation summary {
+    position: relative;
+    z-index: 1;
     display: grid;
     place-items: center;
     width: 44px;
@@ -235,17 +237,62 @@ summary::-webkit-details-marker {
         transition: color 0.2s;
     }
 
+    /* The button sits half a bar height from the top and right edges. */
+    .navigation {
+        --button-centre: calc(var(--bar-height) / 2);
+        --travel: 260ms cubic-bezier(.55, 0, .8, .4);
+        --grow: 260ms cubic-bezier(.4, 0, .55, 1);
+        --fade: 220ms ease-in;
+    }
+
+    .navigation[open] {
+        --travel: 400ms cubic-bezier(.2, .8, .2, 1);
+        --grow: 400ms cubic-bezier(.32, .1, .18, 1);
+        --fade: 160ms;
+    }
+
     .navigation::details-content {
         interpolate-size: allow-keywords;
         height: 0;
-        overflow: hidden;
-        opacity: 0;
-        transition: height 0.3s, opacity 0.2s, content-visibility 0.3s allow-discrete;
+        transition: height var(--travel), content-visibility 260ms allow-discrete;
     }
 
     .navigation[open]::details-content {
         height: auto;
+    }
+
+    /* Move clear of the top row as the links spread out from the toggle. */
+    .navigation .menu {
+        transform-origin: calc(100% - var(--button-centre)) center;
+        translate: 0 calc(-50% - var(--button-centre));
+        scale: 0;
+        opacity: 0;
+        pointer-events: none;
+        transition: translate var(--travel), scale var(--grow), opacity var(--fade);
+    }
+
+    .navigation[open] .menu {
+        translate: none;
+        scale: 1;
         opacity: 1;
+        pointer-events: auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .navigation::details-content {
+        transition: content-visibility 150ms allow-discrete;
+    }
+
+    .navigation .menu {
+        transform-origin: calc(100% - var(--bar-height) / 2) calc(var(--bar-height) / -2);
+        transition: scale 150ms ease-out, opacity 150ms;
+    }
+
+    .navigation:not([open]) .menu {
+        scale: .98;
+        opacity: 0;
+        pointer-events: none;
     }
 }
 
@@ -501,6 +548,8 @@ s {
 
 .cursor-label {
     position: fixed;
+    top: 0;
+    left: 0;
     z-index: 2;
     pointer-events: none;
     background: rgb(250 246 238 / 95%);
@@ -609,6 +658,7 @@ s {
 .tool-reveal {
     position: relative;
     isolation: isolate;
+    contain: layout paint;
     overflow: hidden;
     border-bottom-right-radius: var(--card-corner);
     background: var(--accent);
@@ -638,6 +688,7 @@ s {
 
 .tool-palette {
     position: relative;
+    will-change: clip-path;
     pointer-events: none;
     user-select: none;
 }
