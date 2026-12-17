@@ -215,6 +215,7 @@ summary::-webkit-details-marker {
 .menu {
     display: flex;
     justify-content: space-between;
+    container-type: inline-size;
     padding: 6px 8px;
     border-top: 1px solid rgb(38 14 12 / 12%);
     font-size: 0.875rem;
@@ -228,6 +229,75 @@ summary::-webkit-details-marker {
     text-align: center;
 }
 
+/* Keep the panel timing consistent across motion preferences. */
+.navigation {
+    --menu-duration: 0.8s;
+    --travel: var(--menu-duration) cubic-bezier(.65, 0, .9, .5);
+}
+
+.navigation[open] {
+    --travel: var(--menu-duration) cubic-bezier(.1, .5, .35, 1);
+}
+
+.navigation::details-content {
+    interpolate-size: allow-keywords;
+    height: 0;
+    transition: height var(--travel), content-visibility var(--menu-duration) allow-discrete;
+}
+
+.navigation[open]::details-content {
+    height: auto;
+}
+
+.navigation:not([open]) .menu {
+    pointer-events: none;
+}
+
+/* Animate progress so a resize updates the distance immediately. */
+@property --menu-offset {
+    syntax: "<number>";
+    inherits: false;
+    initial-value: 0;
+}
+
+/* The toggle is 22px from the menu's inner right edge. Keep the axes separate. */
+.menu li {
+    --start-x: calc(50cqw - 22px - .5ch);
+    --order: 1;
+    --step: 160ms;
+    --vertical: 130ms;
+    --horizontal: calc(var(--menu-duration) - 2 * var(--step) - var(--vertical));
+    --delay: calc(var(--order) * var(--step));
+    translate: calc(var(--start-x) * var(--menu-offset)) 0;
+    transition:
+        transform var(--vertical) linear var(--delay),
+        opacity var(--vertical) linear var(--delay),
+        --menu-offset var(--horizontal) ease-out calc(var(--delay) + var(--vertical));
+}
+
+.menu li:first-child {
+    --start-x: calc(100cqw - 50% - 22px);
+    --order: 0;
+}
+
+.menu li:last-child {
+    --start-x: calc(50% - 22px);
+    --order: 2;
+}
+
+/* On close, finish sliding right before lifting each label to the toggle. */
+.navigation:not([open]) .menu li {
+    --delay: calc((2 - var(--order)) * var(--step));
+    --lift-delay: calc(var(--delay) + var(--horizontal));
+    --menu-offset: 1;
+    transform: translateY(-25px);
+    opacity: 0;
+    transition:
+        --menu-offset var(--horizontal) ease-in var(--delay),
+        transform var(--vertical) linear var(--lift-delay),
+        opacity var(--vertical) linear var(--lift-delay);
+}
+
 @media (prefers-reduced-motion: no-preference) {
     .navigation summary {
         transition: background-color 0.2s, color 0.2s;
@@ -236,63 +306,20 @@ summary::-webkit-details-marker {
     .contact-label, .menu a, .contact-details a:not(.art), .project-info a, .resume-link, .site-credits a {
         transition: color 0.2s;
     }
-
-    /* The button sits half a bar height from the top and right edges. */
-    .navigation {
-        --button-centre: calc(var(--bar-height) / 2);
-        --travel: 260ms cubic-bezier(.55, 0, .8, .4);
-        --grow: 260ms cubic-bezier(.4, 0, .55, 1);
-        --fade: 220ms ease-in;
-    }
-
-    .navigation[open] {
-        --travel: 400ms cubic-bezier(.2, .8, .2, 1);
-        --grow: 400ms cubic-bezier(.32, .1, .18, 1);
-        --fade: 160ms;
-    }
-
-    .navigation::details-content {
-        interpolate-size: allow-keywords;
-        height: 0;
-        transition: height var(--travel), content-visibility 260ms allow-discrete;
-    }
-
-    .navigation[open]::details-content {
-        height: auto;
-    }
-
-    /* Move clear of the top row as the links spread out from the toggle. */
-    .navigation .menu {
-        transform-origin: calc(100% - var(--button-centre)) center;
-        translate: 0 calc(-50% - var(--button-centre));
-        scale: 0;
-        opacity: 0;
-        pointer-events: none;
-        transition: translate var(--travel), scale var(--grow), opacity var(--fade);
-    }
-
-    .navigation[open] .menu {
-        translate: none;
-        scale: 1;
-        opacity: 1;
-        pointer-events: auto;
-    }
 }
 
 @media (prefers-reduced-motion: reduce) {
+    /* Keep both legs short when reduced motion is requested. */
     .navigation::details-content {
-        transition: content-visibility 150ms allow-discrete;
+        overflow: clip;
     }
 
-    .navigation .menu {
-        transform-origin: calc(100% - var(--bar-height) / 2) calc(var(--bar-height) / -2);
-        transition: scale 150ms ease-out, opacity 150ms;
+    .navigation .menu li {
+        --start-x: 12px;
     }
 
-    .navigation:not([open]) .menu {
-        scale: .98;
-        opacity: 0;
-        pointer-events: none;
+    .navigation:not([open]) .menu li {
+        transform: translateY(-4px);
     }
 }
 
