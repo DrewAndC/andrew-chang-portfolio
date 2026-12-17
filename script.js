@@ -24,10 +24,58 @@ document.querySelectorAll("img").forEach((image) => {
     }
 });
 
-document.addEventListener("click", (event) => {
-    // [section-NAVIGATION, section 1]
-    if (!menu.contains(event.target) || event.target.closest("a")) {
+// [section-NAVIGATION, section 1]
+const menuToggle = menu.querySelector("summary");
+const menuLinks = menu.querySelector(".menu");
+let menuCollapse;
+
+// Keep <details> open until the last link has slid back to the button.
+function closeMenu() {
+    if (!menu.open || menuCollapse) return;
+    if (!menu.animate) {
         menu.open = false;
+        return;
+    }
+
+    const style = getComputedStyle(menu);
+    const height = menu.getBoundingClientRect().height;
+    menu.classList.add("is-closing");
+    menuLinks.inert = true;
+    queueLabel();
+
+    menuCollapse = menu.animate([
+        { height: height + "px" },
+        { height: style.getPropertyValue("--bar-height").trim() }
+    ], {
+        duration: parseFloat(style.getPropertyValue("--menu-duration")),
+        easing: "cubic-bezier(.65, 0, .9, .5)",
+        fill: "forwards"
+    });
+    menuCollapse.onfinish = () => {
+        menu.open = false;
+        clearMenuCollapse();
+    };
+}
+
+function clearMenuCollapse() {
+    menuCollapse.onfinish = null;
+    menuCollapse.cancel();
+    menuCollapse = null;
+    menu.classList.remove("is-closing");
+    menuLinks.inert = false;
+    queueLabel();
+}
+
+menuToggle.addEventListener("click", (event) => {
+    if (!menu.open) return; // Keep native opening and keyboard activation.
+    event.preventDefault();
+    if (menuCollapse) clearMenuCollapse();
+    else closeMenu();
+});
+
+document.addEventListener("click", (event) => {
+    if (!menu.contains(event.target) || event.target.closest("a")) {
+        closeMenu();
     }
 
     // [section-PROJECTS, section 3]
@@ -40,8 +88,8 @@ document.addEventListener("click", (event) => {
 
 document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && menu.open) {
-        menu.open = false;
-        menu.querySelector("summary").focus();
+        closeMenu();
+        menuToggle.focus();
     }
 });
 
@@ -72,7 +120,7 @@ function setupPressFeedback() {
         // Finish the downstroke even on a quick tap.
         clearTimeout(releaseTimer);
         releaseTimer = setTimeout(() => {
-            if (pressed.closest(".navigation:not([open]) .menu")) {
+            if (pressed.closest(".navigation:is(:not([open]), .is-closing) .menu")) {
                 pressed.classList.remove("pressing");
             } else {
                 pressed.classList.replace("pressing", "rebounding");
@@ -114,7 +162,10 @@ function hoverText(target) {
         return link.dataset.hover;
     }
 
-    if (target.closest(".project-card, .navigation summary")) {
+    if (target.closest(".navigation summary")) {
+        return menu.open && !menuCollapse ? "compress −" : "expand +";
+    }
+    if (target.closest(".project-card")) {
         return target.closest("details").open ? "compress −" : "expand +";
     }
 }

@@ -188,10 +188,17 @@ summary::-webkit-details-marker {
     display: none;
 }
 
-.navigation summary:is(:hover, :focus-visible),
-.navigation[open] summary {
+.navigation summary:is(:active, :focus-visible),
+.navigation[open]:not(.is-closing) summary {
     background: var(--accent);
     color: white;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .navigation summary:hover {
+        background: var(--accent);
+        color: white;
+    }
 }
 
 .navigation path {
@@ -204,11 +211,11 @@ summary::-webkit-details-marker {
     transform: translateY(4px) rotate(0deg);
 }
 
-.navigation[open] path:first-child {
+.navigation[open]:not(.is-closing) path:first-child {
     transform: translateY(0) rotate(45deg);
 }
 
-.navigation[open] path:last-child {
+.navigation[open]:not(.is-closing) path:last-child {
     transform: translateY(0) rotate(-45deg);
 }
 
@@ -231,25 +238,25 @@ summary::-webkit-details-marker {
 
 /* Keep the panel timing consistent across motion preferences. */
 .navigation {
-    --menu-duration: 0.8s;
-    --travel: var(--menu-duration) cubic-bezier(.65, 0, .9, .5);
-}
-
-.navigation[open] {
-    --travel: var(--menu-duration) cubic-bezier(.1, .5, .35, 1);
+    --menu-duration: 800ms;
+    display: flow-root;
 }
 
 .navigation::details-content {
     interpolate-size: allow-keywords;
     height: 0;
-    transition: height var(--travel), content-visibility var(--menu-duration) allow-discrete;
 }
 
 .navigation[open]::details-content {
     height: auto;
+    transition: height var(--menu-duration) cubic-bezier(.1, .5, .35, 1);
 }
 
-.navigation:not([open]) .menu {
+.navigation.is-closing {
+    overflow: clip;
+}
+
+.navigation:is(:not([open]), .is-closing) .menu {
     pointer-events: none;
 }
 
@@ -286,7 +293,7 @@ summary::-webkit-details-marker {
 }
 
 /* On close, finish sliding right before lifting each label to the toggle. */
-.navigation:not([open]) .menu li {
+.navigation:is(:not([open]), .is-closing) .menu li {
     --delay: calc((2 - var(--order)) * var(--step));
     --lift-delay: calc(var(--delay) + var(--horizontal));
     --menu-offset: 1;
@@ -318,7 +325,7 @@ summary::-webkit-details-marker {
         --start-x: 12px;
     }
 
-    .navigation:not([open]) .menu li {
+    .navigation:is(:not([open]), .is-closing) .menu li {
         transform: translateY(-4px);
     }
 }
